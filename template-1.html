@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Wedding Invitation | Celebrating Love</title>
+  
+  <!-- Luxury & Romantic Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-cream: #FAF4EF;
+      --bg-card: #FFFCF9;
+      --envelope-base: #F8EBE6;
+      --envelope-pocket: #F2DDD6;
+      --envelope-flap: #ECD2C9;
+      --blush-100: #FFF0F2;
+      --blush-200: #FADCE2;
+      --blush-300: #F3BCC8;
+      --blush-deep: #B85B6C;
+      --peach-soft: #FDEFE6;
+      --sage-100: #F1F6F0;
+      --sage-200: #D8E5D7;
+      --sage-accent: #87A987;
+      --sage-deep: #47664B;
+      --gold-light: #F7E7C4;
+      --gold-foil: #C89D4B;
+      --gold-dark: #8D6722;
+      --ink-charcoal: #2A2421;
+      --ink-muted: #6B625D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--ink-charcoal);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 10% 15%, rgba(243, 188, 200, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 90% 20%, rgba(216, 229, 215, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 50% 60%, rgba(253, 239, 230, 0.4) 0%, transparent 55%),
+        radial-gradient(circle at 20% 90%, rgba(216, 229, 215, 0.25) 0%, transparent 45%);
+    }
+
+    /* Floating Flower Petals */
+    .petal-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .drifting-item {
+      position: absolute;
+      pointer-events: none;
+      animation: driftDown 14s linear infinite;
+    }
+
+    @keyframes driftDown {
+      0% {
+        transform: translateY(-20px) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% {
+        transform: translateY(105vh) translateX(90px) rotate(360deg) scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* =========================================================================
+       CANVA-STYLE 3D ENVELOPE OPENING STAGE
+       ========================================================================= */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at 50% 40%, #FFFDF9 0%, #F5ECE3 60%, #EBDDCF 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+    }
+
+    #envelope-screen.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: min(88vw, 360px);
+      height: 240px;
+      perspective: 1200px;
+      margin-bottom: 24px;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--envelope-base);
+      border-radius: 14px;
+      box-shadow: 
+        0 24px 50px -10px rgba(110, 75, 80, 0.28),
+        0 0 0 1px rgba(200, 157, 75, 0.35);
+      cursor: pointer;
+    }
+
+    /* Natural Floral Inner Liner */
+    .envelope-liner {
+      position: absolute;
+      inset: 6px;
+      border-radius: 10px;
+      background: #FFF8F6;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .envelope-liner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.92;
+      mix-blend-mode: multiply;
+    }
+
+    /* Preview Letter / Card Peek inside envelope */
+    .envelope-letter-peek {
+      position: absolute;
+      bottom: 10px;
+      left: 14px;
+      right: 14px;
+      height: 185px;
+      background: #FFFFFF;
+      border-radius: 10px 10px 4px 4px;
+      box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(200, 157, 75, 0.3);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 18px;
+      text-align: center;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .envelope-stage.active .envelope-letter-peek {
+      transform: translateY(-70px);
+    }
+
+    .peek-monogram {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      color: var(--gold-dark);
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .peek-couple {
+      font-family: 'Alex Brush', cursive;
+      font-size: 26px;
+      color: var(--blush-deep);
+      margin-top: 2px;
+    }
+
+    .peek-sub {
+      font-size: 8.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      margin-top: 3px;
+    }
+
+    /* Envelope Bottom Pocket */
+    .envelope-pocket-front {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 0 130px 0;
+      border-color: transparent transparent var(--envelope-pocket) transparent;
+      z-index: 3;
+      border-radius: 0 0 14px 14px;
+      pointer-events: none;
+    }
+
+    .envelope-pocket-left {
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      width: 0;
+      border-style: solid;
+      border-width: 120px 0 120px 180px;
+      border-color: transparent transparent transparent rgba(242, 221, 214, 0.95);
+      z-index: 3;
+      border-radius: 14px 0 0 14px;
+      pointer-events: none;
+    }
+
+    .envelope-pocket-right {
+      position: absolute;
+      top: 0; bottom: 0; right: 0;
+      width: 0;
+      border-style: solid;
+      border-width: 120px 180px 120px 0;
+      border-color: transparent rgba(236, 210, 201, 0.95) transparent transparent;
+      z-index: 3;
+      border-radius: 0 14px 14px 0;
+      pointer-events: none;
+    }
+
+    .envelope-bottom-fold {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 180px 110px 180px;
+      border-color: transparent transparent #E7C9C0 transparent;
+      z-index: 4;
+      border-radius: 0 0 14px 14px;
+      pointer-events: none;
+      filter: drop-shadow(0 -3px 8px rgba(0, 0, 0, 0.05));
+    }
+
+    /* Envelope Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 120px 180px 0 180px;
+      border-color: #ECD2C9 transparent transparent transparent;
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s ease;
+      z-index: 5;
+      border-radius: 14px 14px 0 0;
+      filter: drop-shadow(0 3px 5px rgba(110, 75, 80, 0.12));
+    }
+
+    .envelope-stage.active .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    /* 3D Wax Seal Button */
+    .wax-seal-btn {
+      position: absolute;
+      top: 105px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      z-index: 6;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s ease, opacity 0.4s ease;
+      animation: sealPulse 2.4s ease-in-out infinite;
+      box-shadow: 0 8px 22px rgba(184, 91, 108, 0.45);
+    }
+
+    .wax-seal-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      clip-path: circle(48% at 50% 50%);
+    }
+
+    @keyframes sealPulse {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 8px 22px rgba(184, 91, 108, 0.45);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.06);
+        box-shadow: 0 12px 30px rgba(184, 91, 108, 0.6), 0 0 0 8px rgba(243, 188, 200, 0.35);
+      }
+    }
+
+    .envelope-stage.active .wax-seal-btn {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+      pointer-events: none;
+    }
+
+    /* Tap Hint Button Below Envelope */
+    .open-prompt {
+      text-align: center;
+      z-index: 10;
+    }
+
+    .open-btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: var(--blush-deep);
+      border: 1.5px solid var(--blush-300);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 25px rgba(184, 91, 108, 0.18);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      animation: bounceHint 2s infinite;
+      min-height: 46px;
+    }
+
+    @keyframes bounceHint {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .open-subtext {
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.1em;
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================================
+       MAIN INVITATION CANVAS (LUSH NATURAL FLORAL)
+       ========================================================================= */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 14px 80px 14px;
+    }
+
+    @media (min-width: 640px) {
+      .page-wrapper {
+        padding: 40px 24px 100px 24px;
+      }
+    }
+
+    /* Replay Envelope Floating Button */
+    .btn-replay-envelope {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      background: rgba(255, 252, 249, 0.94);
+      border: 1px solid rgba(200, 157, 75, 0.5);
+      border-radius: 30px;
+      padding: 7px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: all 0.25s ease;
+    }
+
+    .btn-replay-envelope:hover {
+      background: var(--gold-foil);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    /* Main Stationary Card Frame */
+    .wedding-canvas {
+      position: relative;
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 38px 18px 50px 18px;
+      box-shadow: 
+        0 25px 60px -15px rgba(184, 91, 108, 0.16),
+        0 0 0 1px rgba(200, 157, 75, 0.35);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .wedding-canvas {
+        padding: 60px 45px 70px 45px;
+        border-radius: 30px;
+      }
+    }
+
+    /* Natural Watercolor Floral Corners */
+    .natural-corner {
+      position: absolute;
+      width: min(130px, 30vw);
+      height: min(130px, 30vw);
+      pointer-events: none;
+      z-index: 2;
+      mix-blend-mode: multiply;
+      opacity: 0.95;
+    }
+
+    .corner-tl { top: 0; left: 0; }
+    .corner-tr { top: 0; right: 0; transform: scaleX(-1); }
+    .corner-bl { bottom: 0; left: 0; transform: scaleY(-1); }
+    .corner-br { bottom: 0; right: 0; transform: scale(-1); }
+
+    /* Top Natural Floral Garland Banner */
+    .garland-banner-wrap {
+      text-align: center;
+      margin: 0 auto 12px auto;
+      max-width: 440px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .garland-banner-wrap img {
+      width: 100%;
+      height: auto;
+      max-height: 110px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Top Blessing Section */
+    .blessing-header {
+      text-align: center;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .blessing-arabic {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 6vw, 34px);
+      color: var(--gold-dark);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .blessing-sub {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      font-weight: 600;
+    }
+
+    /* Wax Seal Crest on Card */
+    .card-seal-wrap {
+      margin: 12px auto 14px auto;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 3;
+    }
+
+    .card-seal-img {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      box-shadow: 0 10px 24px rgba(184, 91, 108, 0.35);
+      clip-path: circle(48% at 50% 50%);
+      display: block;
+    }
+
+    /* Hero Couple Section */
+    .hero-section {
+      text-align: center;
+      position: relative;
+      z-index: 3;
+      padding: 5px 0 20px 0;
+    }
+
+    .family-invitation-text {
+      font-size: 12.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      font-weight: 600;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .couple-names-block {
+      margin: 10px 0 20px 0;
+    }
+
+    .bride-name, .groom-name {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(54px, 12vw, 84px);
+      line-height: 1.1;
+      color: var(--blush-deep);
+      display: block;
+      text-shadow: 0 3px 14px rgba(232, 180, 184, 0.45);
+    }
+
+    .ampersand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin: 2px 0;
+    }
+
+    .ampersand-wrap::before, .ampersand-wrap::after {
+      content: "";
+      width: 45px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-foil), transparent);
+    }
+
+    .ampersand-wrap span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 34px;
+      color: var(--gold-foil);
+      line-height: 1;
+    }
+
+    .wedding-hero-date {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(19px, 4.5vw, 25px);
+      letter-spacing: 0.14em;
+      color: var(--ink-charcoal);
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .wedding-hero-city {
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* Mini Floral Divider */
+    .garland-divider {
+      text-align: center;
+      margin: 20px auto;
+      max-width: 240px;
+      opacity: 0.85;
+      mix-blend-mode: multiply;
+    }
+
+    .garland-divider img {
+      width: 100%;
+      height: auto;
+      max-height: 42px;
+      object-fit: contain;
+    }
+
+    /* Live Countdown */
+    .countdown-box {
+      background: linear-gradient(135deg, rgba(255, 240, 242, 0.9) 0%, rgba(241, 246, 240, 0.9) 100%);
+      border: 1.5px solid rgba(200, 157, 75, 0.45);
+      border-radius: 18px;
+      padding: 22px 14px;
+      margin: 22px auto 30px auto;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 10px 30px -10px rgba(184, 91, 108, 0.15);
+      position: relative;
+      z-index: 3;
+    }
+
+    .countdown-label {
+      font-family: 'Cinzel', serif;
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .timer-tile {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 10px 4px;
+      border: 1px solid rgba(232, 180, 184, 0.5);
+      box-shadow: 0 4px 14px rgba(184, 91, 108, 0.08);
+    }
+
+    .timer-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 6vw, 34px);
+      font-weight: 700;
+      color: var(--gold-dark);
+      line-height: 1;
+    }
+
+    .timer-unit {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Blessing Quote Card */
+    .blessing-banner {
+      position: relative;
+      background: linear-gradient(to right, rgba(255, 252, 249, 0.9), rgba(254, 246, 242, 0.95), rgba(255, 252, 249, 0.9));
+      border: 1.5px solid rgba(200, 157, 75, 0.4);
+      border-radius: 16px;
+      padding: 24px 18px;
+      margin: 25px auto 35px auto;
+      max-width: 580px;
+      text-align: center;
+      box-shadow: 0 8px 25px -8px rgba(110, 75, 80, 0.08);
+      z-index: 3;
+    }
+
+    .blessing-quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 4vw, 21px);
+      font-style: italic;
+      color: var(--ink-charcoal);
+      line-height: 1.6;
+    }
+
+    .blessing-quote-source {
+      font-family: 'Cinzel', serif;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-top: 10px;
+      font-weight: 700;
+    }
+
+    /* Wedding Functions Section */
+    .section-header {
+      text-align: center;
+      margin: 35px 0 22px 0;
+      position: relative;
+      z-index: 3;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--blush-deep);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .section-main-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 7vw, 44px);
+      color: var(--ink-charcoal);
+      font-weight: 600;
+    }
+
+    /* Arched Floral Event Cards */
+    .events-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .event-card-arch {
+      position: relative;
+      background: #FFFFFF;
+      border-radius: 50px 50px 20px 20px;
+      padding: 32px 18px 26px 18px;
+      text-align: center;
+      border: 1.5px solid rgba(200, 157, 75, 0.35);
+      box-shadow: 0 16px 36px -12px rgba(110, 75, 80, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .event-card-arch {
+        padding: 42px 34px 34px 34px;
+        border-radius: 70px 70px 24px 24px;
+      }
+    }
+
+    .event-card-arch:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 45px -10px rgba(184, 91, 108, 0.2);
+      border-color: var(--gold-foil);
+    }
+
+    .card-garland-head {
+      margin: 0 auto 10px auto;
+      max-width: 120px;
+      opacity: 0.85;
+      mix-blend-mode: multiply;
+    }
+
+    .card-garland-head img {
+      width: 100%;
+      height: auto;
+      max-height: 35px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .theme-rose-card {
+      background: linear-gradient(180deg, #FFF5F7 0%, #FFFFFF 35%);
+    }
+
+    .theme-sage-card {
+      background: linear-gradient(180deg, #F3F8F2 0%, #FFFFFF 35%);
+    }
+
+    .theme-gold-card {
+      background: linear-gradient(180deg, #FDF9F0 0%, #FFFFFF 35%);
+    }
+
+    .event-pill-badge {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 5px 18px;
+      border-radius: 40px;
+      margin-bottom: 10px;
+    }
+
+    .badge-rose {
+      background: var(--blush-100);
+      color: var(--blush-deep);
+      border: 1px solid var(--blush-300);
+    }
+
+    .badge-sage {
+      background: var(--sage-100);
+      color: var(--sage-deep);
+      border: 1px solid var(--sage-accent);
+    }
+
+    .badge-gold {
+      background: #FAF3E3;
+      color: var(--gold-dark);
+      border: 1px solid rgba(200, 157, 75, 0.6);
+    }
+
+    .event-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 5.5vw, 34px);
+      font-weight: 600;
+      color: var(--ink-charcoal);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .event-time-highlight {
+      font-family: 'Cinzel', serif;
+      font-size: 12.5px;
+      color: var(--gold-dark);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+
+    .event-venue-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink-charcoal);
+      margin-bottom: 4px;
+    }
+
+    .event-venue-text {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      max-width: 440px;
+      margin: 0 auto 18px auto;
+      line-height: 1.5;
+    }
+
+    /* Thumb-Friendly Maps Button */
+    .btn-maps-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 270px;
+      min-height: 44px;
+      background: #FFFFFF;
+      color: var(--sage-deep);
+      border: 1.5px solid var(--sage-accent);
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(71, 102, 75, 0.1);
+      margin: 0 auto;
+    }
+
+    .btn-maps-action:hover {
+      background: var(--sage-deep);
+      color: #FFFFFF;
+      border-color: var(--sage-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(71, 102, 75, 0.25);
+    }
+
+    .btn-maps-action svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .dress-guide {
+      margin-top: 14px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--blush-deep);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .footer-wrap {
+      text-align: center;
+      margin-top: 50px;
+      padding-top: 35px;
+      border-top: 1px solid rgba(200, 157, 75, 0.35);
+      position: relative;
+      z-index: 3;
+    }
+
+    .footer-script {
+      font-family: 'Alex Brush', cursive;
+      font-size: 40px;
+      color: var(--blush-deep);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .footer-prayer {
+      font-size: 13px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      max-width: 480px;
+      margin: 0 auto 16px auto;
+      line-height: 1.6;
+    }
+
+    .footer-family-names {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold-dark);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Flower Petals -->
+  <div class="petal-container" id="floating-petals"></div>
+
+  <!-- Replay Button -->
+  <button class="btn-replay-envelope" id="btn-replay" onclick="closeAndReplayEnvelope()">
+    ✉️ View Envelope
+  </button>
+
+  <!-- =========================================================================
+       CANVA-STYLE 3D ENVELOPE OPENING OVERLAY
+       ========================================================================= -->
+  <div id="envelope-screen">
+    
+    <div class="envelope-stage" id="envelope-stage" onclick="openEnvelope()">
+      
+      <div class="envelope-box">
+        
+        <!-- Natural Floral Watercolor Inner Lining -->
+        <div class="envelope-liner">
+          <img src="assets/floral-garland.jpg" alt="Floral Envelope Lining" />
+        </div>
+
+        <!-- Letter Card Peeking out of envelope -->
+        <div class="envelope-letter-peek">
+          <div class="peek-monogram" id="env-peek-monogram">S & A</div>
+          <div class="peek-couple" id="env-peek-couple">Sakina & Abbas</div>
+          <div class="peek-sub">Wedding Invitation</div>
+        </div>
+
+        <!-- Envelope Fold Pockets -->
+        <div class="envelope-pocket-left"></div>
+        <div class="envelope-pocket-right"></div>
+        <div class="envelope-bottom-fold"></div>
+        <div class="envelope-pocket-front"></div>
+
+        <!-- 3D Flipping Flap -->
+        <div class="envelope-flap"></div>
+
+        <!-- 3D Natural Botanical Wax Seal -->
+        <div class="wax-seal-btn" title="Tap to Open">
+          <img src="assets/wax-seal.jpg" alt="Botanical Wax Seal" />
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Tap to Open Hint -->
+    <div class="open-prompt">
+      <button class="open-btn-pill" onclick="openEnvelope()">
+        <span>🌸</span> Tap to Open Invitation <span>🌸</span>
+      </button>
+      <div class="open-subtext">Celebrating with Family & Friends</div>
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================================
+       MAIN INVITATION CANVAS (Revealed after envelope opens)
+       ========================================================================= -->
+  <div class="page-wrapper" id="invitation-content">
+    <div class="wedding-canvas">
+
+      <!-- Natural Watercolor Corner Arrangements -->
+      <img src="assets/floral-corner.jpg" class="natural-corner corner-tl" alt="Floral Corner" />
+      <img src="assets/floral-corner.jpg" class="natural-corner corner-tr" alt="Floral Corner" />
+      <img src="assets/floral-corner.jpg" class="natural-corner corner-bl" alt="Floral Corner" />
+      <img src="assets/floral-corner.jpg" class="natural-corner corner-br" alt="Floral Corner" />
+
+      <!-- Natural Watercolor Garland Header Banner -->
+      <div class="garland-banner-wrap">
+        <img src="assets/floral-garland.jpg" alt="Botanical Garland Banner" />
+      </div>
+
+      <!-- Blessing Header -->
+      <div class="blessing-header">
+        <div class="blessing-arabic" id="arabic-blessing">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <p class="blessing-sub" id="header-subtitle">In the Name of Allah, the Most Beneficent, the Most Merciful</p>
+      </div>
+
+      <!-- Botanical Wax Seal on Card -->
+      <div class="card-seal-wrap">
+        <img src="assets/wax-seal.jpg" class="card-seal-img" alt="Wax Seal Monogram" />
+      </div>
+
+      <!-- Hero Couple Section -->
+      <div class="hero-section">
+        <p class="family-invitation-text" id="family-greeting">
+          Together with their beloved families<br>
+          warmly invite you to celebrate the wedding of
+        </p>
+
+        <div class="couple-names-block">
+          <span class="bride-name" id="bride-name">Sakina</span>
+          <div class="ampersand-wrap">
+            <span>&amp;</span>
+          </div>
+          <span class="groom-name" id="groom-name">Abbas</span>
+        </div>
+
+        <div class="wedding-hero-date" id="main-wedding-date">Sunday, 15th December 2026</div>
+        <div class="wedding-hero-city" id="wedding-city-state">Mumbai, Maharashtra</div>
+      </div>
+
+      <!-- Mini Floral Divider -->
+      <div class="garland-divider">
+        <img src="assets/floral-garland.jpg" alt="Floral Divider" />
+      </div>
+
+      <!-- Live Countdown Card -->
+      <div class="countdown-box">
+        <div class="countdown-label">Counting Down to Our Special Day</div>
+        <div class="countdown-grid">
+          <div class="timer-tile">
+            <div class="timer-val" id="days">00</div>
+            <div class="timer-unit">Days</div>
+          </div>
+          <div class="timer-tile">
+            <div class="timer-val" id="hours">00</div>
+            <div class="timer-unit">Hours</div>
+          </div>
+          <div class="timer-tile">
+            <div class="timer-val" id="minutes">00</div>
+            <div class="timer-unit">Mins</div>
+          </div>
+          <div class="timer-tile">
+            <div class="timer-val" id="seconds">00</div>
+            <div class="timer-unit">Secs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Heartfelt Blessing Quote Card -->
+      <div class="blessing-banner">
+        <p class="blessing-quote-text" id="quote-text">
+          "And among His signs is that He created for you mates from among yourselves that you may find tranquility in them; and He placed between you affection and mercy."
+        </p>
+        <p class="blessing-quote-source" id="quote-source">— Surah Ar-Rum (30:21)</p>
+      </div>
+
+      <!-- Section Title for Functions -->
+      <div class="section-header">
+        <p class="section-kicker">Join in the Joyous Celebrations</p>
+        <h2 class="section-main-title">Wedding Functions</h2>
+      </div>
+
+      <!-- Event Function Cards (Arched Floral Pastel Design) -->
+      <div class="events-stack" id="events-list">
+        <!-- Rendered dynamically from WEDDING_DATA -->
+      </div>
+
+      <!-- Warm Closing Family Footer -->
+      <div class="footer-wrap">
+        <div class="footer-script">With Love &amp; Duas</div>
+        <p class="footer-prayer" id="footer-note">
+          Your gracious presence and prayers will make this auspicious occasion truly memorable for both our families.
+        </p>
+        <div class="footer-family-names" id="footer-family-names">
+          The Vohra &amp; Merchant Families
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       WEDDING CONFIGURATION
+       Easily customize names, dates, quotes, events, and Google Maps links!
+       ========================================================================= */
+    const WEDDING_DATA = {
+      // Monogram & Couple details
+      monogram: "S & A",
+      brideName: "Sakina",
+      groomName: "Abbas",
+      
+      // Top blessing
+      arabicBlessing: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+      headerSubtitle: "In the Name of Allah, the Most Beneficent, the Most Merciful",
+      
+      // Family Greeting text
+      familyGreeting: "Together with their beloved families<br>warmly invite you to celebrate the wedding of",
+      
+      // Hero Date
+      mainDateText: "Sunday, 15th December 2026",
+      weddingCity: "Mumbai, Maharashtra",
+      
+      // Target Date for the countdown timer (YYYY-MM-DDTHH:MM:SS)
+      targetDate: "2026-12-15T18:00:00",
+
+      // Blessing Quote Card
+      blessingQuote: "“And among His signs is that He created for you mates from among yourselves that you may find tranquility in them; and He placed between you affection and mercy.”",
+      blessingSource: "— Surah Ar-Rum (30:21)",
+
+      // Wedding Functions List
+      events: [
+        {
+          themeClass: "theme-sage-card",
+          badge: "Pre-Wedding",
+          badgeClass: "badge-sage",
+          name: "Mehndi & Haldi Celebration",
+          dateTime: "Friday, 13th December 2026 • 5:00 PM onwards",
+          venueName: "The Royal Orchid Banquet Hall",
+          venueAddress: "Juhu Tara Road, Juhu, Mumbai, Maharashtra 400049",
+          dressCode: "Traditional Pastel or Floral Yellow & Green",
+          mapsUrl: "https://maps.google.com"
+        },
+        {
+          themeClass: "theme-gold-card",
+          badge: "Sacred Ceremony",
+          badgeClass: "badge-gold",
+          name: "Nikah & Wedding Ceremony",
+          dateTime: "Saturday, 14th December 2026 • 6:30 PM",
+          venueName: "Saifee Masjid & Courtyard",
+          venueAddress: "Bhendi Bazaar, South Mumbai, Maharashtra 400003",
+          dressCode: "Traditional Festive Attire",
+          mapsUrl: "https://maps.google.com"
+        },
+        {
+          themeClass: "theme-rose-card",
+          badge: "Celebration",
+          badgeClass: "badge-rose",
+          name: "Walima / Wedding Reception",
+          dateTime: "Sunday, 15th December 2026 • 7:30 PM onwards",
+          venueName: "The Taj Lands End — Sea Rock Ballroom",
+          venueAddress: "Bandstand, BJ Road, Bandra West, Mumbai, Maharashtra 400050",
+          dressCode: "Formal & Indo-Western",
+          mapsUrl: "https://maps.google.com"
+        }
+      ],
+
+      // Footer
+      footerNote: "Your gracious presence and prayers will make this auspicious occasion truly memorable for both our families.",
+      footerFamily: "The Vohra & Merchant Families"
+    };
+
+    /* =========================================================================
+       ENVELOPE OPENING INTERACTION
+       ========================================================================= */
+    let isOpening = false;
+
+    function openEnvelope() {
+      if (isOpening) return;
+      isOpening = true;
+
+      const stage = document.getElementById("envelope-stage");
+      const screen = document.getElementById("envelope-screen");
+
+      stage.classList.add("active");
+
+      setTimeout(() => {
+        screen.classList.add("opened");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        isOpening = false;
+      }, 950);
+    }
+
+    function closeAndReplayEnvelope() {
+      const stage = document.getElementById("envelope-stage");
+      const screen = document.getElementById("envelope-screen");
+      
+      stage.classList.remove("active");
+      screen.classList.remove("opened");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =========================================================================
+       POPULATE CONTENT ON LOAD
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      // Envelope preview
+      document.getElementById("env-peek-monogram").textContent = WEDDING_DATA.monogram;
+      document.getElementById("env-peek-couple").textContent = `${WEDDING_DATA.brideName} & ${WEDDING_DATA.groomName}`;
+
+      // Card details
+      document.getElementById("bride-name").textContent = WEDDING_DATA.brideName;
+      document.getElementById("groom-name").textContent = WEDDING_DATA.groomName;
+      document.getElementById("arabic-blessing").textContent = WEDDING_DATA.arabicBlessing;
+      document.getElementById("header-subtitle").textContent = WEDDING_DATA.headerSubtitle;
+      document.getElementById("family-greeting").innerHTML = WEDDING_DATA.familyGreeting;
+      document.getElementById("main-wedding-date").textContent = WEDDING_DATA.mainDateText;
+      document.getElementById("wedding-city-state").textContent = WEDDING_DATA.weddingCity;
+      document.getElementById("quote-text").textContent = WEDDING_DATA.blessingQuote;
+      document.getElementById("quote-source").textContent = WEDDING_DATA.blessingSource;
+      document.getElementById("footer-note").textContent = WEDDING_DATA.footerNote;
+      document.getElementById("footer-family-names").textContent = WEDDING_DATA.footerFamily;
+
+      // Render Functions Stack
+      const eventsContainer = document.getElementById("events-list");
+      eventsContainer.innerHTML = WEDDING_DATA.events.map(ev => `
+        <div class="event-card-arch ${ev.themeClass}">
+          <div class="card-garland-head">
+            <img src="assets/floral-garland.jpg" alt="Garland" />
+          </div>
+
+          <span class="event-pill-badge ${ev.badgeClass}">${ev.badge}</span>
+          <h3 class="event-title">${ev.name}</h3>
+          <div class="event-time-highlight">${ev.dateTime}</div>
+          <div class="event-venue-heading">${ev.venueName}</div>
+          <div class="event-venue-text">${ev.venueAddress}</div>
+
+          <a href="${ev.mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-maps-action">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            Open in Google Maps
+          </a>
+
+          ${ev.dressCode ? `<div class="dress-guide">Dress Code: ${ev.dressCode}</div>` : ''}
+        </div>
+      `).join('');
+
+      // Run Countdown
+      initCountdown();
+
+      // Launch Floating Petals & Leaves
+      createDriftingFlorals();
+    });
+
+    /* =========================================================================
+       COUNTDOWN LOGIC
+       ========================================================================= */
+    function initCountdown() {
+      const targetTime = new Date(WEDDING_DATA.targetDate).getTime();
+
+      function updateTimer() {
+        const now = new Date().getTime();
+        const difference = targetTime - now;
+
+        if (difference <= 0) {
+          document.getElementById("days").textContent = "00";
+          document.getElementById("hours").textContent = "00";
+          document.getElementById("minutes").textContent = "00";
+          document.getElementById("seconds").textContent = "00";
+          return;
+        }
+
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((difference % (1000 * 60)) / (1000 * 60));
+        const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent = String(days).padStart(2, '0');
+        document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+        document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+        document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+
+    /* =========================================================================
+       DRIFTING PETALS & BOTANICAL SPRIGS
+       ========================================================================= */
+    function createDriftingFlorals() {
+      const container = document.getElementById("floating-petals");
+      const itemsCount = 18;
+      const types = ['petal', 'leaf'];
+
+      for (let i = 0; i < itemsCount; i++) {
+        const item = document.createElement("div");
+        item.classList.add("drifting-item");
+
+        const type = types[Math.floor(Math.random() * types.length)];
+        const size = Math.random() * 10 + 8;
+
+        if (type === 'petal') {
+          item.style.width = `${size}px`;
+          item.style.height = `${size * 1.3}px`;
+          item.style.background = 'radial-gradient(circle, rgba(248, 196, 207, 0.7) 0%, rgba(237, 164, 181, 0.3) 80%)';
+          item.style.borderRadius = '150% 0 150% 0';
+        } else {
+          item.style.width = `${size * 0.9}px`;
+          item.style.height = `${size * 1.5}px`;
+          item.style.background = 'radial-gradient(circle, rgba(156, 184, 156, 0.6) 0%, rgba(135, 169, 135, 0.25) 80%)';
+          item.style.borderRadius = '60% 0 60% 0';
+        }
+
+        item.style.left = `${Math.random() * 100}%`;
+        item.style.animationDelay = `${Math.random() * 14}s`;
+        item.style.animationDuration = `${Math.random() * 6 + 10}s`;
+
+        container.appendChild(item);
+      }
+    }
+  </script>
+</body>
+</html>

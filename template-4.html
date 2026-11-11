@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Template 4: Vellum & Pressed Florals | Wedding Invitation</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-cream: #FAF5F0;
+      --vellum: rgba(255, 255, 255, 0.88);
+      --blush: #E8A8B4;
+      --blush-deep: #A94A5B;
+      --sage: #4E6E52;
+      --gold: #C89D4B;
+      --ink: #2C2627;
+      --ink-muted: #6B6263;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-cream);
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(248, 196, 207, 0.3) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(216, 229, 215, 0.35) 0%, transparent 50%);
+    }
+
+    /* Template Switcher Bar */
+    .template-nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200, 157, 75, 0.35);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
+    .template-nav-bar::-webkit-scrollbar { display: none; }
+
+    .nav-label {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--blush-deep);
+      font-weight: 700;
+      margin-right: 4px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .tpl-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 20px;
+      color: var(--ink);
+      border: 1px solid rgba(200, 157, 75, 0.4);
+      background: #FFFFFF;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .tpl-pill.active {
+      background: var(--blush-deep);
+      color: #FFFFFF;
+      font-weight: 700;
+      border-color: var(--blush-deep);
+    }
+
+    /* Floating Pressed Flower Petals */
+    .petal-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      background: radial-gradient(circle, rgba(232, 168, 180, 0.6) 0%, rgba(248, 196, 207, 0.2) 75%);
+      border-radius: 140% 0 140% 0;
+      animation: floatP 12s linear infinite;
+    }
+
+    @keyframes floatP {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.8; }
+      85% { opacity: 0.8; }
+      100% { transform: translateY(105vh) translateX(60px) rotate(360deg); opacity: 0; }
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px 14px 80px 14px;
+    }
+
+    /* Frosted Vellum Stationary Card */
+    .vellum-canvas {
+      background: var(--vellum);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 34px 18px 45px 18px;
+      border: 1px solid rgba(200, 157, 75, 0.4);
+      box-shadow: 0 20px 45px -10px rgba(169, 74, 91, 0.15);
+      text-align: center;
+    }
+
+    /* Ambient Music Toggle Pill */
+    .music-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--sage);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--sage);
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+
+    .arabic-blessing {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .sub-greeting {
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .couple-title {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(52px, 12vw, 76px);
+      color: var(--blush-deep);
+      line-height: 1.1;
+    }
+
+    .hero-date {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .hero-city {
+      font-size: 11.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Live Countdown */
+    .countdown-vellum {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 16px 10px;
+      margin: 22px auto;
+      border: 1px solid rgba(200, 157, 75, 0.35);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .cd-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--blush-deep);
+      line-height: 1;
+    }
+
+    .cd-txt {
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Quote Box */
+    .quote-card {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 20px auto;
+      border: 1px dashed rgba(200, 157, 75, 0.4);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16.5px;
+      font-style: italic;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Botanical Arch Function Cards */
+    .events-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 26px;
+    }
+
+    .event-card {
+      background: #FFFFFF;
+      border-radius: 36px 36px 16px 16px;
+      padding: 26px 16px 22px 16px;
+      border: 1px solid rgba(200, 157, 75, 0.35);
+      box-shadow: 0 10px 25px -10px rgba(169, 74, 91, 0.1);
+    }
+
+    .ev-badge {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 20px;
+      background: #FFF5F7;
+      color: var(--blush-deep);
+      margin-bottom: 10px;
+    }
+
+    .ev-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .ev-time {
+      font-size: 12.5px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .ev-venue {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .btn-maps {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      max-width: 260px;
+      min-height: 44px;
+      background: var(--sage);
+      color: #FFFFFF;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      margin: 0 auto;
+    }
+    .btn-maps svg { width: 14px; height: 14px; fill: currentColor; }
+
+    /* Footer */
+    .footer-wrap {
+      margin-top: 40px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(200, 157, 75, 0.3);
+    }
+
+    .footer-dua {
+      font-family: 'Alex Brush', cursive;
+      font-size: 34px;
+      color: var(--blush-deep);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Flower Petals -->
+  <div class="petal-container" id="petals"></div>
+
+  <!-- Switcher Bar -->
+  <header class="template-nav-bar">
+    <span class="nav-label">Templates:</span>
+    <a href="index.html" class="tpl-pill">1. 3D Flippable Postcards</a>
+    <a href="template-2.html" class="tpl-pill">2. Tri-Fold Pocketfold</a>
+    <a href="template-3.html" class="tpl-pill">3. Tabbed Daybook</a>
+    <a href="template-4.html" class="tpl-pill active">4. Vellum Botanical</a>
+  </header>
+
+  <div class="page-wrapper">
+    <div class="vellum-canvas">
+
+      <!-- Ambient Sound Player (Synthesizes soft wedding harp chime on tap!) -->
+      <button class="music-pill" id="music-btn" onclick="toggleChime()">
+        <span id="music-icon">🎵</span> <span id="music-label">Tap for Ambient Chime</span>
+      </button>
+
+      <div class="arabic-blessing">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <p class="sub-greeting">Together with their beloved families</p>
+
+      <div class="couple-title">Sakina &amp; Abbas</div>
+      <div class="hero-date">Sunday, 15th December 2026</div>
+      <div class="hero-city">Mumbai, Maharashtra</div>
+
+      <!-- Live Countdown -->
+      <div class="countdown-vellum">
+        <div><div class="cd-val" id="days">00</div><div class="cd-txt">Days</div></div>
+        <div><div class="cd-val" id="hours">00</div><div class="cd-txt">Hrs</div></div>
+        <div><div class="cd-val" id="minutes">00</div><div class="cd-txt">Min</div></div>
+        <div><div class="cd-val" id="seconds">00</div><div class="cd-txt">Sec</div></div>
+      </div>
+
+      <!-- Quranic Blessing -->
+      <div class="quote-card">
+        "And among His signs is that He created for you mates that you may find tranquility in them; and He placed between you affection and mercy."
+        <div style="font-size: 10px; color: var(--gold); font-weight: 700; margin-top: 6px;">
+          — Surah Ar-Rum (30:21)
+        </div>
+      </div>
+
+      <!-- Functions Stack -->
+      <div class="events-stack">
+        
+        <!-- Function 1 -->
+        <div class="event-card">
+          <span class="ev-badge">Pre-Wedding</span>
+          <h3 class="ev-name">Mehndi &amp; Haldi Celebration</h3>
+          <div class="ev-time">Friday, 13th December 2026 • 5:00 PM onwards</div>
+          <div class="ev-venue">
+            <strong>The Royal Orchid Banquet Hall</strong><br>
+            Juhu Tara Road, Juhu, Mumbai
+          </div>
+          <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn-maps">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Open in Google Maps
+          </a>
+        </div>
+
+        <!-- Function 2 -->
+        <div class="event-card">
+          <span class="ev-badge">Sacred Ceremony</span>
+          <h3 class="ev-name">Nikah &amp; Wedding Ceremony</h3>
+          <div class="ev-time">Saturday, 14th December 2026 • 6:30 PM</div>
+          <div class="ev-venue">
+            <strong>Saifee Masjid & Courtyard</strong><br>
+            Bhendi Bazaar, South Mumbai
+          </div>
+          <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn-maps">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Open in Google Maps
+          </a>
+        </div>
+
+        <!-- Function 3 -->
+        <div class="event-card">
+          <span class="ev-badge">Celebration</span>
+          <h3 class="ev-name">Walima / Wedding Reception</h3>
+          <div class="ev-time">Sunday, 15th December 2026 • 7:30 PM onwards</div>
+          <div class="ev-venue">
+            <strong>The Taj Lands End — Sea Rock Ballroom</strong><br>
+            Bandstand, BJ Road, Bandra West, Mumbai
+          </div>
+          <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn-maps">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Open in Google Maps
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="footer-wrap">
+        <div class="footer-dua">With Love &amp; Duas</div>
+        <p style="font-size: 12px; color: var(--ink-muted); margin-top: 4px;">
+          Your presence will make our joy complete.
+        </p>
+        <div style="font-family: 'Cinzel', serif; font-size: 13.5px; font-weight: 700; color: var(--ink); margin-top: 6px;">
+          The Vohra &amp; Merchant Families
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Petals
+    const container = document.getElementById("petals");
+    for (let i = 0; i < 16; i++) {
+      const p = document.createElement("div");
+      p.className = "petal";
+      const size = Math.random() * 10 + 8;
+      p.style.width = size + "px";
+      p.style.height = (size * 1.3) + "px";
+      p.style.left = (Math.random() * 100) + "%";
+      p.style.animationDelay = (Math.random() * 12) + "s";
+      p.style.animationDuration = (Math.random() * 6 + 9) + "s";
+      container.appendChild(p);
+    }
+
+    // Audio Harp Chime Synthesizer
+    let audioCtx = null;
+    let isPlaying = false;
+    function toggleChime() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51]; // C major pentatonic soothing chime
+      notes.forEach((freq, idx) => {
+        setTimeout(() => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 1.8);
+        }, idx * 160);
+      });
+      document.getElementById('music-label').textContent = "Chime Played ✨";
+      setTimeout(() => { document.getElementById('music-label').textContent = "Tap for Ambient Chime"; }, 2000);
+    }
+
+    // Countdown
+    const target = new Date("2026-12-15T18:00:00").getTime();
+    function tick() {
+      const diff = target - new Date().getTime();
+      if (diff <= 0) return;
+      document.getElementById("days").textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById("hours").textContent = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+      document.getElementById("minutes").textContent = String(Math.floor((diff % (1000 * 60 * 60))) / (1000 * 60))).padStart(2, '0');
+      document.getElementById("seconds").textContent = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
