@@ -97,3 +97,4 @@ Since this is a clean single-file site, you have several free zero-cost hosting 
 
 ### Option 3: Vercel
 1. Run `npx vercel` in this folder or import the GitHub repo to [vercel.com](https://vercel.com).
+# wedding-invitation
