@@ -620,6 +620,17 @@
       margin-top: 8px;
     }
 
+    .wedding-hero-schedule {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(12.5px, 3.2vw, 15px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+      margin-top: 6px;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+    }
+
     .wedding-hero-city {
       font-size: 12px;
       letter-spacing: 0.24em;
@@ -1338,7 +1349,8 @@
           <div class="parentage-text" id="groom-parentage">(S/o Tasneem ben &amp; Taher bhai Vohra)</div>
         </div>
 
-        <div class="wedding-hero-date" id="main-wedding-date">Friday, 29th January 2027 • 7:00 PM</div>
+        <div class="wedding-hero-date" id="main-wedding-date">Friday, 29th January 2027</div>
+        <div class="wedding-hero-schedule" id="main-wedding-schedule">Darees Majlis at 7 PM followed by dinner</div>
         <div class="wedding-hero-city" id="wedding-city-state">Adam Markaz • Muscat, Sultanate of Oman</div>
       </div>
 
@@ -1461,7 +1473,8 @@
       Cordially invites you on the auspicious occasion of<br>the wedding reception of her beloved granddaughter`,
       
       // Hero Date
-      mainDateText: "Friday, 29th January 2027 • 7:00 PM",
+      mainDateText: "Friday, 29th January 2027",
+      eventSchedule: "Darees Majlis at 7 PM followed by dinner",
       weddingCity: "Adam Markaz • Muscat, Sultanate of Oman",
       
       // Target Date for the countdown timer (7:00 PM Muscat Time, GST / UTC+4)
@@ -1524,6 +1537,9 @@
       document.getElementById("header-subtitle").textContent = WEDDING_DATA.headerSubtitle;
       document.getElementById("family-greeting").innerHTML = WEDDING_DATA.familyGreeting;
       document.getElementById("main-wedding-date").textContent = WEDDING_DATA.mainDateText;
+      if (document.getElementById("main-wedding-schedule")) {
+        document.getElementById("main-wedding-schedule").textContent = WEDDING_DATA.eventSchedule;
+      }
       document.getElementById("wedding-city-state").textContent = WEDDING_DATA.weddingCity;
       if (document.getElementById("quote-text")) document.getElementById("quote-text").textContent = WEDDING_DATA.blessingQuote;
       if (document.getElementById("quote-source")) document.getElementById("quote-source").textContent = WEDDING_DATA.blessingSource;
