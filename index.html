@@ -426,7 +426,7 @@
       position: relative;
       background: var(--bg-card);
       border-radius: 24px;
-      padding: 38px 18px 50px 18px;
+      padding: 38px 18px 85px 18px;
       box-shadow: 
         0 25px 60px -15px rgba(184, 91, 108, 0.16),
         0 0 0 1px rgba(200, 157, 75, 0.35);
@@ -435,7 +435,7 @@
 
     @media (min-width: 640px) {
       .wedding-canvas {
-        padding: 60px 45px 70px 45px;
+        padding: 60px 45px 100px 45px;
         border-radius: 30px;
       }
     }
@@ -932,9 +932,10 @@
       text-align: center;
       margin-top: 50px;
       padding-top: 35px;
+      padding-bottom: 35px;
       border-top: 1px solid rgba(200, 157, 75, 0.35);
       position: relative;
-      z-index: 3;
+      z-index: 10;
     }
 
     .footer-script {
@@ -956,12 +957,28 @@
 
     .footer-family-names {
       font-family: 'Cinzel', serif;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--gold-dark);
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      line-height: 1.8;
+      line-height: 1.85;
+      padding: 0 16px;
+      position: relative;
+      z-index: 10;
+    }
+
+    @media (max-width: 600px) {
+      .corner-bl, .corner-br {
+        width: 90px !important;
+        height: 90px !important;
+        opacity: 0.55 !important;
+      }
+      .footer-family-names {
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        padding: 0 20px;
+      }
     }
 
     /* =========================================================================
@@ -1415,7 +1432,7 @@
           Your gracious presence and prayers will make this auspicious occasion truly memorable for our family.
         </p>
         <div class="footer-family-names" id="footer-family-names">
-          Ibrahim Aurangabadwala (Hamed) and family<br>Saifuddin Daginawala and family
+          Ibrahim Aurangabadwala (Hamed),<br>Saifuddin Daginawala &amp; Family
         </div>
       </div>
 
@@ -1452,7 +1469,7 @@
 
       // Footer
       footerNote: "Your gracious presence and prayers will make this auspicious occasion truly memorable for our family.",
-      footerFamily: "Ibrahim Aurangabadwala (Hamed) and family<br>Saifuddin Daginawala and family",
+      footerFamily: "Ibrahim Aurangabadwala (Hamed),<br>Saifuddin Daginawala &amp; Family",
 
       // RSVP Configuration (Connected to your Google Sheet)
       rsvpEndpoint: "https://script.google.com/macros/s/AKfycby4OEP2uTwwpA-qyzqzGgAD4dcQQdAX-HNR0HksIv5-ybm33B-ERe0GOi0THjCgD6Qe0Q/exec",
