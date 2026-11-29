@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Wedding Invitation | Celebrating Love</title>
+  <title>Wedding Reception | Alifya & Ibrahim</title>
   
   <!-- Luxury & Romantic Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,7 +87,7 @@
     }
 
     /* =========================================================================
-       CANVA-STYLE 3D ENVELOPE OPENING STAGE
+       CANVA-STYLE 3D ENVELOPE OPENING STAGE (ENHANCED REALISM)
        ========================================================================= */
     #envelope-screen {
       position: fixed;
@@ -120,10 +120,14 @@
       position: relative;
       width: 100%;
       height: 100%;
-      background: var(--envelope-base);
-      border-radius: 14px;
+      background: #F7EAE5;
+      background-image: 
+        radial-gradient(circle at 50% 25%, rgba(255, 245, 243, 0.5) 0%, transparent 60%),
+        linear-gradient(145deg, #F9ECE7 0%, #F0DDD6 100%);
+      border-radius: 16px;
       box-shadow: 
-        0 24px 50px -10px rgba(110, 75, 80, 0.28),
+        0 26px 55px -12px rgba(110, 65, 75, 0.3),
+        0 10px 22px -6px rgba(0, 0, 0, 0.1),
         0 0 0 1px rgba(200, 157, 75, 0.35);
       cursor: pointer;
     }
@@ -132,7 +136,7 @@
     .envelope-liner {
       position: absolute;
       inset: 6px;
-      border-radius: 10px;
+      border-radius: 12px;
       background: #FFF8F6;
       overflow: hidden;
       z-index: 1;
@@ -143,7 +147,6 @@
       height: 100%;
       object-fit: cover;
       opacity: 0.92;
-      mix-blend-mode: multiply;
     }
 
     /* Preview Letter / Card Peek inside envelope */
@@ -155,8 +158,8 @@
       height: 185px;
       background: #FFFFFF;
       border-radius: 10px 10px 4px 4px;
-      box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.06);
-      border: 1px solid rgba(200, 157, 75, 0.3);
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(200, 157, 75, 0.38);
       z-index: 2;
       display: flex;
       flex-direction: column;
@@ -167,7 +170,7 @@
     }
 
     .envelope-stage.active .envelope-letter-peek {
-      transform: translateY(-70px);
+      transform: translateY(-75px);
     }
 
     .peek-monogram {
@@ -200,9 +203,9 @@
       height: 0;
       border-style: solid;
       border-width: 0 0 130px 0;
-      border-color: transparent transparent var(--envelope-pocket) transparent;
+      border-color: transparent transparent #F2DDD6 transparent;
       z-index: 3;
-      border-radius: 0 0 14px 14px;
+      border-radius: 0 0 16px 16px;
       pointer-events: none;
     }
 
@@ -212,9 +215,9 @@
       width: 0;
       border-style: solid;
       border-width: 120px 0 120px 180px;
-      border-color: transparent transparent transparent rgba(242, 221, 214, 0.95);
+      border-color: transparent transparent transparent rgba(242, 221, 214, 0.96);
       z-index: 3;
-      border-radius: 14px 0 0 14px;
+      border-radius: 16px 0 0 16px;
       pointer-events: none;
     }
 
@@ -224,9 +227,9 @@
       width: 0;
       border-style: solid;
       border-width: 120px 180px 120px 0;
-      border-color: transparent rgba(236, 210, 201, 0.95) transparent transparent;
+      border-color: transparent rgba(236, 210, 201, 0.96) transparent transparent;
       z-index: 3;
-      border-radius: 0 14px 14px 0;
+      border-radius: 0 16px 16px 0;
       pointer-events: none;
     }
 
@@ -235,12 +238,12 @@
       bottom: 0; left: 0; right: 0;
       height: 0;
       border-style: solid;
-      border-width: 0 180px 110px 180px;
-      border-color: transparent transparent #E7C9C0 transparent;
+      border-width: 0 180px 115px 180px;
+      border-color: transparent transparent #E6C6BD transparent;
       z-index: 4;
-      border-radius: 0 0 14px 14px;
+      border-radius: 0 0 16px 16px;
       pointer-events: none;
-      filter: drop-shadow(0 -3px 8px rgba(0, 0, 0, 0.05));
+      filter: drop-shadow(0 -4px 10px rgba(100, 50, 60, 0.08));
     }
 
     /* Envelope Top Flap */
@@ -249,13 +252,13 @@
       top: 0; left: 0; right: 0;
       height: 0;
       border-style: solid;
-      border-width: 120px 180px 0 180px;
-      border-color: #ECD2C9 transparent transparent transparent;
+      border-width: 125px 180px 0 180px;
+      border-color: #EBD0C7 transparent transparent transparent;
       transform-origin: top center;
       transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s ease;
       z-index: 5;
-      border-radius: 14px 14px 0 0;
-      filter: drop-shadow(0 3px 5px rgba(110, 75, 80, 0.12));
+      border-radius: 16px 16px 0 0;
+      filter: drop-shadow(0 4px 10px rgba(110, 65, 75, 0.18));
     }
 
     .envelope-stage.active .envelope-flap {
@@ -266,11 +269,11 @@
     /* 3D Wax Seal Button */
     .wax-seal-btn {
       position: absolute;
-      top: 105px;
+      top: 108px;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 72px;
-      height: 72px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       z-index: 6;
       cursor: pointer;
@@ -279,31 +282,27 @@
       justify-content: center;
       transition: transform 0.35s ease, opacity 0.4s ease;
       animation: sealPulse 2.4s ease-in-out infinite;
-      box-shadow: 0 8px 22px rgba(184, 91, 108, 0.45);
     }
 
     .wax-seal-btn img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      clip-path: circle(48% at 50% 50%);
+      object-fit: contain;
+      filter: drop-shadow(0 8px 22px rgba(184, 91, 108, 0.45));
     }
 
     @keyframes sealPulse {
       0%, 100% {
         transform: translate(-50%, -50%) scale(1);
-        box-shadow: 0 8px 22px rgba(184, 91, 108, 0.45);
       }
       50% {
         transform: translate(-50%, -50%) scale(1.06);
-        box-shadow: 0 12px 30px rgba(184, 91, 108, 0.6), 0 0 0 8px rgba(243, 188, 200, 0.35);
       }
     }
 
     .envelope-stage.active .wax-seal-btn {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.7);
+      transform: translate(-50%, -50%) scale(0.68);
       pointer-events: none;
     }
 
@@ -344,6 +343,37 @@
       letter-spacing: 0.1em;
       margin-top: 8px;
       text-transform: uppercase;
+    }
+
+    
+    /* Sacred Nikah Announcement Badge */
+    .nikah-sacred-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px auto 24px auto;
+      max-width: 540px;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, rgba(255, 250, 240, 0.95) 0%, rgba(253, 242, 228, 0.95) 100%);
+      border: 1px solid rgba(200, 157, 75, 0.55);
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(200, 157, 75, 0.12);
+      text-align: center;
+    }
+
+    .nikah-badge-text {
+      font-family: 'Cinzel', serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+      line-height: 1.4;
+    }
+
+    .nikah-badge-star {
+      color: var(--gold-foil);
+      font-size: 13px;
     }
 
     /* =========================================================================
@@ -410,15 +440,14 @@
       }
     }
 
-    /* Natural Watercolor Floral Corners */
+    /* Natural Watercolor Floral Corners (Transparent Alpha PNG) */
     .natural-corner {
       position: absolute;
-      width: min(130px, 30vw);
-      height: min(130px, 30vw);
+      width: min(135px, 30vw);
+      height: min(135px, 30vw);
       pointer-events: none;
       z-index: 2;
-      mix-blend-mode: multiply;
-      opacity: 0.95;
+      opacity: 0.98;
     }
 
     .corner-tl { top: 0; left: 0; }
@@ -440,7 +469,6 @@
       height: auto;
       max-height: 110px;
       object-fit: contain;
-      mix-blend-mode: multiply;
       display: block;
       margin: 0 auto;
     }
@@ -470,9 +498,51 @@
       font-weight: 600;
     }
 
-    /* Wax Seal Crest on Card */
+    /* Sacred Vasila Box */
+    .vasila-box {
+      background: linear-gradient(135deg, rgba(255, 252, 249, 0.95) 0%, rgba(250, 243, 227, 0.7) 100%);
+      border: 1px solid rgba(200, 157, 75, 0.4);
+      border-radius: 14px;
+      padding: 16px 14px;
+      margin: 14px auto 20px auto;
+      max-width: 520px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(200, 157, 75, 0.08);
+      position: relative;
+      z-index: 3;
+    }
+
+    .vasila-line {
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      color: var(--ink-charcoal);
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    .moula-dua-highlight {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold-dark);
+      margin-top: 6px;
+      text-transform: uppercase;
+      line-height: 1.5;
+    }
+
+    .parentage-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(15px, 3.8vw, 18px);
+      color: var(--ink-muted);
+      margin-top: 2px;
+      margin-bottom: 8px;
+    }
+
+    /* Botanical Wax Seal on Card */
     .card-seal-wrap {
-      margin: 12px auto 14px auto;
+      margin: 12px auto 16px auto;
       display: flex;
       justify-content: center;
       position: relative;
@@ -480,11 +550,10 @@
     }
 
     .card-seal-img {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      box-shadow: 0 10px 24px rgba(184, 91, 108, 0.35);
-      clip-path: circle(48% at 50% 50%);
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 20px rgba(184, 91, 108, 0.35));
       display: block;
     }
 
@@ -565,8 +634,7 @@
       text-align: center;
       margin: 20px auto;
       max-width: 240px;
-      opacity: 0.85;
-      mix-blend-mode: multiply;
+      opacity: 0.95;
     }
 
     .garland-divider img {
@@ -724,8 +792,7 @@
     .card-garland-head {
       margin: 0 auto 10px auto;
       max-width: 120px;
-      opacity: 0.85;
-      mix-blend-mode: multiply;
+      opacity: 0.95;
     }
 
     .card-garland-head img {
@@ -889,11 +956,241 @@
 
     .footer-family-names {
       font-family: 'Cinzel', serif;
-      font-size: 16px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--gold-dark);
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
+      line-height: 1.8;
+    }
+
+    /* =========================================================================
+       RSVP SECTION
+       ========================================================================= */
+    .rsvp-card-wrap {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDFB 100%);
+      border: 1.5px solid rgba(200, 157, 75, 0.4);
+      border-radius: 28px;
+      padding: 32px 18px;
+      margin: 35px auto 10px auto;
+      max-width: 500px;
+      box-shadow: 0 16px 40px -12px rgba(184, 91, 108, 0.14);
+      position: relative;
+      z-index: 3;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .rsvp-card-wrap {
+        padding: 42px 32px;
+        border-radius: 36px;
+      }
+    }
+
+    .rsvp-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .rsvp-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 600;
+      color: var(--ink-charcoal);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .rsvp-subtext {
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 22px;
+    }
+
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .rsvp-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rsvp-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-charcoal);
+    }
+
+    .rsvp-input, .rsvp-textarea {
+      width: 100%;
+      background: #FAF6F3;
+      border: 1px solid rgba(200, 157, 75, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13.5px;
+      color: var(--ink-charcoal);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .rsvp-input:focus, .rsvp-textarea:focus {
+      background: #FFFFFF;
+      border-color: var(--gold-foil);
+      box-shadow: 0 0 0 3px rgba(200, 157, 75, 0.18);
+    }
+
+    .rsvp-radio-pill {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(200, 157, 75, 0.35);
+      background: #FAF6F3;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .rsvp-radio-pill.active {
+      background: linear-gradient(135deg, rgba(255, 240, 242, 0.95) 0%, rgba(253, 239, 230, 0.95) 100%);
+      border-color: var(--blush-deep);
+      color: var(--blush-deep);
+      box-shadow: 0 4px 12px rgba(184, 91, 108, 0.15);
+    }
+
+    .rsvp-attendees-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .rsvp-counter-box {
+      background: #FAF6F3;
+      border: 1px solid rgba(200, 157, 75, 0.35);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .rsvp-counter-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      margin-bottom: 6px;
+    }
+
+    .rsvp-counter-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-counter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1.5px solid var(--gold-light);
+      color: var(--gold-dark);
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .btn-counter:active {
+      transform: scale(0.92);
+      background: var(--gold-light);
+    }
+
+    .counter-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-charcoal);
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .rsvp-btn-submit {
+      background: linear-gradient(135deg, var(--gold-foil) 0%, var(--gold-dark) 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 24px;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 24px -6px rgba(141, 103, 34, 0.4);
+      transition: all 0.25s ease;
+      margin-top: 6px;
+    }
+
+    .rsvp-btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -4px rgba(141, 103, 34, 0.5);
+    }
+
+    .rsvp-btn-whatsapp {
+      background: #FFFFFF;
+      color: #1E7E34;
+      border: 1.5px solid rgba(40, 167, 69, 0.4);
+      border-radius: 50px;
+      padding: 11px 20px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .rsvp-btn-whatsapp:hover {
+      background: #F4FAF4;
+      transform: translateY(-2px);
+    }
+
+    .rsvp-success-banner {
+      display: none;
+      background: #F1F8F1;
+      border: 1.5px solid #A8D5A8;
+      border-radius: 16px;
+      padding: 22px 16px;
+      text-align: center;
+      color: #2D632D;
+      animation: fadeIn 0.4s ease;
     }
   </style>
 </head>
@@ -918,14 +1215,14 @@
         
         <!-- Natural Floral Watercolor Inner Lining -->
         <div class="envelope-liner">
-          <img src="assets/floral-garland.jpg" alt="Floral Envelope Lining" />
+          <img src="assets/floral-garland.png" alt="Floral Envelope Lining" />
         </div>
 
         <!-- Letter Card Peeking out of envelope -->
         <div class="envelope-letter-peek">
-          <div class="peek-monogram" id="env-peek-monogram">S & A</div>
-          <div class="peek-couple" id="env-peek-couple">Sakina & Abbas</div>
-          <div class="peek-sub">Wedding Invitation</div>
+          <div class="peek-monogram" id="env-peek-monogram">A &amp; I</div>
+          <div class="peek-couple" id="env-peek-couple">Alifya &amp; Ibrahim</div>
+          <div class="peek-sub">Wedding Reception Invitation</div>
         </div>
 
         <!-- Envelope Fold Pockets -->
@@ -939,7 +1236,7 @@
 
         <!-- 3D Natural Botanical Wax Seal -->
         <div class="wax-seal-btn" title="Tap to Open">
-          <img src="assets/wax-seal.jpg" alt="Botanical Wax Seal" />
+          <img src="assets/wax-seal.png" alt="Botanical Wax Seal" />
         </div>
 
       </div>
@@ -951,7 +1248,7 @@
       <button class="open-btn-pill" onclick="openEnvelope()">
         <span>🌸</span> Tap to Open Invitation <span>🌸</span>
       </button>
-      <div class="open-subtext">Celebrating with Family & Friends</div>
+      <div class="open-subtext">Celebrating with Family &amp; Friends</div>
     </div>
 
   </div>
@@ -963,50 +1260,74 @@
   <div class="page-wrapper" id="invitation-content">
     <div class="wedding-canvas">
 
-      <!-- Natural Watercolor Corner Arrangements -->
-      <img src="assets/floral-corner.jpg" class="natural-corner corner-tl" alt="Floral Corner" />
-      <img src="assets/floral-corner.jpg" class="natural-corner corner-tr" alt="Floral Corner" />
-      <img src="assets/floral-corner.jpg" class="natural-corner corner-bl" alt="Floral Corner" />
-      <img src="assets/floral-corner.jpg" class="natural-corner corner-br" alt="Floral Corner" />
+      <!-- Natural Watercolor Corner Arrangements (Transparent PNGs) -->
+      <img src="assets/floral-corner.png" class="natural-corner corner-tl" alt="Floral Corner" />
+      <img src="assets/floral-corner.png" class="natural-corner corner-tr" alt="Floral Corner" />
+      <img src="assets/floral-corner.png" class="natural-corner corner-bl" alt="Floral Corner" />
+      <img src="assets/floral-corner.png" class="natural-corner corner-br" alt="Floral Corner" />
 
-      <!-- Natural Watercolor Garland Header Banner -->
+      <!-- Natural Watercolor Garland Header Banner (Transparent PNG) -->
       <div class="garland-banner-wrap">
-        <img src="assets/floral-garland.jpg" alt="Botanical Garland Banner" />
+        <img src="assets/floral-garland.png" alt="Botanical Garland Banner" />
       </div>
 
       <!-- Blessing Header -->
       <div class="blessing-header">
         <div class="blessing-arabic" id="arabic-blessing">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-        <p class="blessing-sub" id="header-subtitle">In the Name of Allah, the Most Beneficent, the Most Merciful</p>
+        <p class="blessing-sub" id="header-subtitle">In the Name of Allah, the Most Beneficient, the Most Merciful</p>
       </div>
 
-      <!-- Botanical Wax Seal on Card -->
+      <!-- Sacred Vasila & Dua Mubarak Box -->
+      <div class="vasila-box">
+        <p class="vasila-line">By the grace of ALLAH Almighty,</p>
+        <p class="vasila-line">Vasila-e-Panjatan Paak (A.S.), Janaab e Abbas (A.S.),</p>
+        <p class="vasila-line">Aimmat Tahereen (A.S.), Du’aat Mutlaqeen (R.A.),</p>
+        <p class="vasila-line">Blessings of Al-Hayyul-Muqaddas Syedna Mohammed Burhanuddin Saheb (R.A),</p>
+        <p class="vasila-line">and the Dua Mubarak of His Holiness,</p>
+        <div class="moula-dua-highlight">
+          DR. SYEDNA AALI QADAR MUFADDAL SAIFUDDIN SAHEB (TUS)
+        </div>
+      </div>
+
+      <!-- Sacred Nikah Announcement -->
+      <div class="nikah-sacred-badge">
+        <span class="nikah-badge-star">✦</span>
+        <span class="nikah-badge-text">Nikah solemnized on the dast mubarak of Aqa Maula (TUS)</span>
+        <span class="nikah-badge-star">✦</span>
+      </div>
+
+      <!-- Botanical Wax Seal on Card (Transparent Alpha PNG) -->
       <div class="card-seal-wrap">
-        <img src="assets/wax-seal.jpg" class="card-seal-img" alt="Wax Seal Monogram" />
+        <img src="assets/wax-seal.png" class="card-seal-img" alt="Botanical Wax Seal" />
       </div>
 
       <!-- Hero Couple Section -->
       <div class="hero-section">
         <p class="family-invitation-text" id="family-greeting">
-          Together with their beloved families<br>
-          warmly invite you to celebrate the wedding of
+          <span style="display:block; font-size: 15px; font-weight: 700; letter-spacing: 0.18em; color: var(--gold-dark); margin-bottom: 6px;">MRS. AJAB IBRAHIM AURANGABADWALA (HAMED)</span>
+          Cordially invites you on the auspicious occasion of<br>
+          the wedding reception of her beloved granddaughter
         </p>
 
         <div class="couple-names-block">
-          <span class="bride-name" id="bride-name">Sakina</span>
+          <span class="bride-name" id="bride-name">Alifya</span>
+          <div class="parentage-text" id="bride-parentage">(D/o Farida ben &amp; M Yusuf bhai Aurangabadwala)</div>
+          
           <div class="ampersand-wrap">
-            <span>&amp;</span>
+            <span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:24px; color:var(--gold-foil); text-transform:lowercase; letter-spacing:0.04em;">with</span>
           </div>
-          <span class="groom-name" id="groom-name">Abbas</span>
+
+          <span class="groom-name" id="groom-name">Ibrahim</span>
+          <div class="parentage-text" id="groom-parentage">(S/o Tasneem ben &amp; Taher bhai Vohra)</div>
         </div>
 
-        <div class="wedding-hero-date" id="main-wedding-date">Sunday, 15th December 2026</div>
-        <div class="wedding-hero-city" id="wedding-city-state">Mumbai, Maharashtra</div>
+        <div class="wedding-hero-date" id="main-wedding-date">Friday, 29th January 2027 • 7:30 PM</div>
+        <div class="wedding-hero-city" id="wedding-city-state">Adam Markaz • Muscat, Sultanate of Oman</div>
       </div>
 
-      <!-- Mini Floral Divider -->
+      <!-- Mini Floral Divider (Transparent PNG) -->
       <div class="garland-divider">
-        <img src="assets/floral-garland.jpg" alt="Floral Divider" />
+        <img src="assets/floral-garland.png" alt="Floral Divider" />
       </div>
 
       <!-- Live Countdown Card -->
@@ -1032,33 +1353,69 @@
         </div>
       </div>
 
-      <!-- Heartfelt Blessing Quote Card -->
-      <div class="blessing-banner">
-        <p class="blessing-quote-text" id="quote-text">
-          "And among His signs is that He created for you mates from among yourselves that you may find tranquility in them; and He placed between you affection and mercy."
-        </p>
-        <p class="blessing-quote-source" id="quote-source">— Surah Ar-Rum (30:21)</p>
-      </div>
+      <!-- RSVP Section -->
+      <div class="rsvp-card-wrap" id="rsvp-section">
+        <div class="rsvp-eyebrow">Kindly Respond</div>
+        <h2 class="rsvp-title">R.S.V.P.</h2>
+        <p class="rsvp-subtext">We shall appreciate if you can confirm your attendance as it would help us to make necessary arrangements</p>
 
-      <!-- Section Title for Functions -->
-      <div class="section-header">
-        <p class="section-kicker">Join in the Joyous Celebrations</p>
-        <h2 class="section-main-title">Wedding Functions</h2>
-      </div>
+        <!-- Success Message -->
+        <div class="rsvp-success-banner" id="rsvp-success">
+          <div style="font-size: 28px; margin-bottom: 6px;">🌸</div>
+          <div style="font-family:'Cinzel',serif; font-size: 16px; font-weight:700; color: #2D632D; margin-bottom: 4px;">Shukran Jazilan!</div>
+          <p style="font-size: 13px; line-height: 1.5; color: #3A693A;">Your response has been warmly received. We look forward to celebrating together!</p>
+        </div>
 
-      <!-- Event Function Cards (Arched Floral Pastel Design) -->
-      <div class="events-stack" id="events-list">
-        <!-- Rendered dynamically from WEDDING_DATA -->
+        <form class="rsvp-form" id="rsvp-form" onsubmit="handleRsvpSubmit(event)">
+          <!-- Name -->
+          <div class="rsvp-field-group">
+            <label class="rsvp-label" for="rsvp-guest-name">Full Name *</label>
+            <input type="text" id="rsvp-guest-name" class="rsvp-input" placeholder="e.g. Murtaza bhai &amp; family" required />
+          </div>
+
+          <!-- Attendees Count (Gents & Ladies) -->
+          <div class="rsvp-field-group">
+            <label class="rsvp-label">Number of Guests *</label>
+            <div class="rsvp-attendees-grid">
+              
+              <!-- Gents Counter -->
+              <div class="rsvp-counter-box">
+                <div class="rsvp-counter-title">Gents</div>
+                <div class="rsvp-counter-controls">
+                  <button type="button" class="btn-counter" onclick="changeCount('gents', -1)">−</button>
+                  <span class="counter-value" id="val-gents">1</span>
+                  <button type="button" class="btn-counter" onclick="changeCount('gents', 1)">+</button>
+                </div>
+              </div>
+
+              <!-- Ladies Counter -->
+              <div class="rsvp-counter-box">
+                <div class="rsvp-counter-title">Ladies</div>
+                <div class="rsvp-counter-controls">
+                  <button type="button" class="btn-counter" onclick="changeCount('ladies', -1)">−</button>
+                  <span class="counter-value" id="val-ladies">1</span>
+                  <button type="button" class="btn-counter" onclick="changeCount('ladies', 1)">+</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Confirm Button -->
+          <button type="submit" class="rsvp-btn-submit" id="btn-submit-rsvp">
+            Confirm RSVP
+          </button>
+        </form>
       </div>
 
       <!-- Warm Closing Family Footer -->
       <div class="footer-wrap">
         <div class="footer-script">With Love &amp; Duas</div>
         <p class="footer-prayer" id="footer-note">
-          Your gracious presence and prayers will make this auspicious occasion truly memorable for both our families.
+          Your gracious presence and prayers will make this auspicious occasion truly memorable for our family.
         </p>
         <div class="footer-family-names" id="footer-family-names">
-          The Vohra &amp; Merchant Families
+          Ibrahim Aurangabadwala (Hamed) and family<br>Saifuddin Daginawala and family
         </div>
       </div>
 
@@ -1072,68 +1429,34 @@
        ========================================================================= */
     const WEDDING_DATA = {
       // Monogram & Couple details
-      monogram: "S & A",
-      brideName: "Sakina",
-      groomName: "Abbas",
+      monogram: "A & I",
+      brideName: "Alifya",
+      brideParentage: "(D/o Farida ben & M Yusuf bhai Aurangabadwala)",
+      groomName: "Ibrahim",
+      groomParentage: "(S/o Tasneem ben & Taher bhai Vohra)",
       
       // Top blessing
       arabicBlessing: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-      headerSubtitle: "In the Name of Allah, the Most Beneficent, the Most Merciful",
+      headerSubtitle: "In the Name of Allah, the Most Beneficient, the Most Merciful",
       
       // Family Greeting text
-      familyGreeting: "Together with their beloved families<br>warmly invite you to celebrate the wedding of",
+      familyGreeting: `<span style="display:block; font-size: 15px; font-weight: 700; letter-spacing: 0.18em; color: var(--gold-dark); margin-bottom: 6px;">MRS. AJAB IBRAHIM AURANGABADWALA (HAMED)</span>
+      Cordially invites you on the auspicious occasion of<br>the wedding reception of her beloved granddaughter`,
       
       // Hero Date
-      mainDateText: "Sunday, 15th December 2026",
-      weddingCity: "Mumbai, Maharashtra",
+      mainDateText: "Friday, 29th January 2027 • 7:30 PM",
+      weddingCity: "Adam Markaz • Muscat, Sultanate of Oman",
       
       // Target Date for the countdown timer (YYYY-MM-DDTHH:MM:SS)
-      targetDate: "2026-12-15T18:00:00",
-
-      // Blessing Quote Card
-      blessingQuote: "“And among His signs is that He created for you mates from among yourselves that you may find tranquility in them; and He placed between you affection and mercy.”",
-      blessingSource: "— Surah Ar-Rum (30:21)",
-
-      // Wedding Functions List
-      events: [
-        {
-          themeClass: "theme-sage-card",
-          badge: "Pre-Wedding",
-          badgeClass: "badge-sage",
-          name: "Mehndi & Haldi Celebration",
-          dateTime: "Friday, 13th December 2026 • 5:00 PM onwards",
-          venueName: "The Royal Orchid Banquet Hall",
-          venueAddress: "Juhu Tara Road, Juhu, Mumbai, Maharashtra 400049",
-          dressCode: "Traditional Pastel or Floral Yellow & Green",
-          mapsUrl: "https://maps.google.com"
-        },
-        {
-          themeClass: "theme-gold-card",
-          badge: "Sacred Ceremony",
-          badgeClass: "badge-gold",
-          name: "Nikah & Wedding Ceremony",
-          dateTime: "Saturday, 14th December 2026 • 6:30 PM",
-          venueName: "Saifee Masjid & Courtyard",
-          venueAddress: "Bhendi Bazaar, South Mumbai, Maharashtra 400003",
-          dressCode: "Traditional Festive Attire",
-          mapsUrl: "https://maps.google.com"
-        },
-        {
-          themeClass: "theme-rose-card",
-          badge: "Celebration",
-          badgeClass: "badge-rose",
-          name: "Walima / Wedding Reception",
-          dateTime: "Sunday, 15th December 2026 • 7:30 PM onwards",
-          venueName: "The Taj Lands End — Sea Rock Ballroom",
-          venueAddress: "Bandstand, BJ Road, Bandra West, Mumbai, Maharashtra 400050",
-          dressCode: "Formal & Indo-Western",
-          mapsUrl: "https://maps.google.com"
-        }
-      ],
+      targetDate: "2027-01-29T19:30:00",
 
       // Footer
-      footerNote: "Your gracious presence and prayers will make this auspicious occasion truly memorable for both our families.",
-      footerFamily: "The Vohra & Merchant Families"
+      footerNote: "Your gracious presence and prayers will make this auspicious occasion truly memorable for our family.",
+      footerFamily: "Ibrahim Aurangabadwala (Hamed) and family<br>Saifuddin Daginawala and family",
+
+      // RSVP Configuration (Connected to your Google Sheet)
+      rsvpEndpoint: "https://script.google.com/macros/s/AKfycby4OEP2uTwwpA-qyzqzGgAD4dcQQdAX-HNR0HksIv5-ybm33B-ERe0GOi0THjCgD6Qe0Q/exec",
+      familyWhatsAppNumber: "" // e.g. "96891234567" (country code + number)
     };
 
     /* =========================================================================
@@ -1148,13 +1471,13 @@
       const stage = document.getElementById("envelope-stage");
       const screen = document.getElementById("envelope-screen");
 
-      stage.classList.add("active");
+      if (stage) stage.classList.add("active");
 
       setTimeout(() => {
-        screen.classList.add("opened");
+        if (screen) screen.classList.add("opened");
         window.scrollTo({ top: 0, behavior: "smooth" });
-        isOpening = false;
-      }, 950);
+        setTimeout(() => { isOpening = false; }, 300);
+      }, 900);
     }
 
     function closeAndReplayEnvelope() {
@@ -1163,6 +1486,7 @@
       
       stage.classList.remove("active");
       screen.classList.remove("opened");
+      isOpening = false;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1176,41 +1500,61 @@
 
       // Card details
       document.getElementById("bride-name").textContent = WEDDING_DATA.brideName;
+      if (document.getElementById("bride-parentage")) document.getElementById("bride-parentage").textContent = WEDDING_DATA.brideParentage;
       document.getElementById("groom-name").textContent = WEDDING_DATA.groomName;
+      if (document.getElementById("groom-parentage")) document.getElementById("groom-parentage").textContent = WEDDING_DATA.groomParentage;
       document.getElementById("arabic-blessing").textContent = WEDDING_DATA.arabicBlessing;
       document.getElementById("header-subtitle").textContent = WEDDING_DATA.headerSubtitle;
       document.getElementById("family-greeting").innerHTML = WEDDING_DATA.familyGreeting;
       document.getElementById("main-wedding-date").textContent = WEDDING_DATA.mainDateText;
       document.getElementById("wedding-city-state").textContent = WEDDING_DATA.weddingCity;
-      document.getElementById("quote-text").textContent = WEDDING_DATA.blessingQuote;
-      document.getElementById("quote-source").textContent = WEDDING_DATA.blessingSource;
+      if (document.getElementById("quote-text")) document.getElementById("quote-text").textContent = WEDDING_DATA.blessingQuote;
+      if (document.getElementById("quote-source")) document.getElementById("quote-source").textContent = WEDDING_DATA.blessingSource;
       document.getElementById("footer-note").textContent = WEDDING_DATA.footerNote;
-      document.getElementById("footer-family-names").textContent = WEDDING_DATA.footerFamily;
+      document.getElementById("footer-family-names").innerHTML = WEDDING_DATA.footerFamily;
 
-      // Render Functions Stack
+      // Render Functions Stack (if present)
       const eventsContainer = document.getElementById("events-list");
-      eventsContainer.innerHTML = WEDDING_DATA.events.map(ev => `
-        <div class="event-card-arch ${ev.themeClass}">
-          <div class="card-garland-head">
-            <img src="assets/floral-garland.jpg" alt="Garland" />
+      if (eventsContainer && WEDDING_DATA.events) {
+        eventsContainer.innerHTML = WEDDING_DATA.events.map(ev => `
+          <div class="event-card-arch ${ev.themeClass}">
+            <div class="card-garland-head">
+              <img src="assets/floral-garland.png" alt="Garland" />
+            </div>
+
+            <span class="event-pill-badge ${ev.badgeClass}">${ev.badge}</span>
+            <h3 class="event-title">${ev.name}</h3>
+            <div class="event-time-highlight">${ev.dateTime}</div>
+            <div class="event-venue-heading">${ev.venueName}</div>
+            <div class="event-venue-text">${ev.venueAddress}</div>
+
+            <a href="${ev.mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-maps-action">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              Open in Google Maps
+            </a>
+
+            ${ev.dressCode ? `<div class="dress-guide">Dress Code: ${ev.dressCode}</div>` : ''}
           </div>
+        `).join('');
+      }
 
-          <span class="event-pill-badge ${ev.badgeClass}">${ev.badge}</span>
-          <h3 class="event-title">${ev.name}</h3>
-          <div class="event-time-highlight">${ev.dateTime}</div>
-          <div class="event-venue-heading">${ev.venueName}</div>
-          <div class="event-venue-text">${ev.venueAddress}</div>
+      // Explicit envelope click handlers
+      const stage = document.getElementById("envelope-stage");
+      if (stage) stage.addEventListener("click", openEnvelope);
 
-          <a href="${ev.mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-maps-action">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-            </svg>
-            Open in Google Maps
-          </a>
+      const openBtn = document.querySelector(".open-btn-pill");
+      if (openBtn) openBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openEnvelope();
+      });
 
-          ${ev.dressCode ? `<div class="dress-guide">Dress Code: ${ev.dressCode}</div>` : ''}
-        </div>
-      `).join('');
+      const waxSeal = document.querySelector(".wax-seal-btn");
+      if (waxSeal) waxSeal.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openEnvelope();
+      });
 
       // Run Countdown
       initCountdown();
@@ -1285,6 +1629,63 @@
 
         container.appendChild(item);
       }
+    }
+
+    /* =========================================================================
+       RSVP SUBMISSION LOGIC
+       ========================================================================= */
+    let countGents = 1;
+    let countLadies = 1;
+
+    function changeCount(type, delta) {
+      if (type === 'gents') {
+        countGents = Math.max(0, Math.min(25, countGents + delta));
+        document.getElementById('val-gents').textContent = countGents;
+      } else {
+        countLadies = Math.max(0, Math.min(25, countLadies + delta));
+        document.getElementById('val-ladies').textContent = countLadies;
+      }
+    }
+
+    async function handleRsvpSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btn-submit-rsvp");
+      btn.textContent = "Recording RSVP...";
+      btn.disabled = true;
+
+      const guestData = {
+        name: document.getElementById("rsvp-guest-name").value.trim(),
+        phone: "-",
+        attendance: "Attending",
+        gents: countGents,
+        ladies: countLadies,
+        total: countGents + countLadies,
+        message: "",
+        submittedAt: new Date().toISOString()
+      };
+
+      // Save to localStorage
+      try {
+        localStorage.setItem("wedding_rsvp", JSON.stringify(guestData));
+      } catch (err) {}
+
+      // If backend endpoint is configured (e.g. Google Apps Script Web App URL)
+      if (WEDDING_DATA.rsvpEndpoint && WEDDING_DATA.rsvpEndpoint.startsWith("http")) {
+        try {
+          await fetch(WEDDING_DATA.rsvpEndpoint, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(guestData)
+          });
+        } catch (err) {
+          console.warn("RSVP dispatch notice:", err);
+        }
+      }
+
+      // Show confirmation
+      document.getElementById("rsvp-form").style.display = "none";
+      document.getElementById("rsvp-success").style.display = "block";
     }
   </script>
 </body>
