@@ -1882,6 +1882,24 @@
     btn.textContent = "Recording RSVP...";
     btn.disabled = true;
 
+    const formatDT = (d, t) => {
+      if (!d && !t) return "-";
+      let dStr = "";
+      if (d) {
+        const [yy, mm, dd] = d.split("-");
+        const mos = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        dStr = `${parseInt(dd, 10)} ${mos[parseInt(mm, 10) - 1] || mm} ${yy}`;
+      }
+      let tStr = "";
+      if (t) {
+        const [hh, mn] = t.split(":").map(Number);
+        const ampm = hh >= 12 ? "PM" : "AM";
+        const h12 = hh % 12 || 12;
+        tStr = `${h12}:${String(mn).padStart(2, "0")} ${ampm}`;
+      }
+      return [dStr, tStr].filter(Boolean).join(", ");
+    };
+
     const evs = yes
       ? [...document.querySelectorAll("#r-events input:checked")].map((i) => i.value)
       : [];
@@ -1889,11 +1907,8 @@
     const arrTime = yes ? $("#r-arr-time").value : "";
     const depDate = yes ? $("#r-dep-date").value : "";
     const depTime = yes ? $("#r-dep-time").value : "";
-    const arrivalStr = [arrDate, arrTime].filter(Boolean).join(" ") || "-";
-    const departureStr = [depDate, depTime].filter(Boolean).join(" ") || "-";
-    const parts = [evs.length ? `Umbergaon: ${evs.join(", ")}` : "Umbergaon"];
-    if (yes && (arrDate || arrTime)) parts.push(`Arrival: ${arrivalStr}`);
-    if (yes && (depDate || depTime)) parts.push(`Departure: ${departureStr}`);
+    const arrivalStr = yes ? formatDT(arrDate, arrTime) : "-";
+    const departureStr = yes ? formatDT(depDate, depTime) : "-";
 
     const guestData = {
       name,
@@ -1908,7 +1923,7 @@
       departureTime: depTime,
       arrival: arrivalStr,
       departure: departureStr,
-      message: parts.join(" | "),
+      message: evs.length ? evs.join(", ") : "-",
       submittedAt: new Date().toISOString()
     };
 
