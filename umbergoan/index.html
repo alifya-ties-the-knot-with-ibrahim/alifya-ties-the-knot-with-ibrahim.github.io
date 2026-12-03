@@ -368,7 +368,7 @@
       z-index: 4;
       transform-origin: top center;
       display: block;
-      transition: transform 1s cubic-bezier(0.45, 0.05, 0.2, 1) 0.35s, z-index 0s linear 0.85s;
+      transition: transform 0.95s cubic-bezier(0.45, 0.05, 0.2, 1) 0.42s, z-index 0s linear 0.85s;
     }
     .env .flap svg { display: block; width: 100%; height: 100%; overflow: visible; }
     .env .flap .liner { opacity: 0; transition: opacity 0s linear 0.82s; }
@@ -436,7 +436,7 @@
     .seal-half {
       position: absolute;
       inset: 0;
-      transition: transform 0.9s cubic-bezier(0.4, 0, 0.6, 1), opacity 0.9s ease;
+      transition: transform 0.6s cubic-bezier(0.35, 0, 0.75, 1), opacity 0.45s ease 0.15s;
     }
     .seal-half svg {
       position: absolute;
@@ -460,9 +460,16 @@
     }
     .seal-mono.hi { background: #FFF3CF; opacity: 0.55; transform: translate(-50%, calc(-50% + 1.2px)); }
     .seal-mono.dk { background: linear-gradient(160deg, #6B4E17, #8C6A2B 60%, #5E430F); }
+    .env.open .seal-wrap {
+      animation: none;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease 0.45s, visibility 0s linear 0.7s;
+    }
     .env.open .seal-wrap::before, .env.open .seal-wrap::after { display: none; }
-    .env.open .seal-half.l { transform: translate(-40%, 70%) rotate(-28deg); opacity: 0; }
-    .env.open .seal-half.r { transform: translate(40%, 70%) rotate(24deg); opacity: 0; }
+    .env.open .seal-half.l { transform: translate(-85%, 130%) rotate(-42deg) scale(0.8); opacity: 0; }
+    .env.open .seal-half.r { transform: translate(85%, 130%) rotate(38deg) scale(0.8); opacity: 0; }
 
     .tap-hint {
       position: relative;
@@ -1615,6 +1622,22 @@
     dW = dustCanvas.width = window.innerWidth * dpr;
     dH = dustCanvas.height = window.innerHeight * dpr;
   }
+  function loopDust() {
+    if (!dustRunning) return;
+    dCtx.clearRect(0, 0, dW, dH);
+    for (const m of motes) {
+      m.x += m.vx;
+      m.y += m.vy;
+      if (m.y < -10) { m.y = dH + 10; m.x = Math.random() * dW; }
+      if (m.x < -10) m.x = dW + 10;
+      if (m.x > dW + 10) m.x = -10;
+      dCtx.beginPath();
+      dCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      dCtx.fillStyle = `rgba(176, 138, 69, ${m.a})`;
+      dCtx.fill();
+    }
+    requestAnimationFrame(loopDust);
+  }
   if (!reduce) {
     sizeDust();
     window.addEventListener("resize", sizeDust);
@@ -1628,22 +1651,7 @@
         a: Math.random() * 0.5 + 0.2
       });
     }
-    (function loopDust() {
-      if (!dustRunning) return;
-      dCtx.clearRect(0, 0, dW, dH);
-      for (const m of motes) {
-        m.x += m.vx;
-        m.y += m.vy;
-        if (m.y < -10) { m.y = dH + 10; m.x = Math.random() * dW; }
-        if (m.x < -10) m.x = dW + 10;
-        if (m.x > dW + 10) m.x = -10;
-        dCtx.beginPath();
-        dCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        dCtx.fillStyle = `rgba(176, 138, 69, ${m.a})`;
-        dCtx.fill();
-      }
-      requestAnimationFrame(loopDust);
-    })();
+    requestAnimationFrame(loopDust);
   }
 
   /* ================= Envelope Open / Replay ================= */
@@ -1672,7 +1680,10 @@
     screen.classList.remove("fade-out");
     document.body.classList.add("locked");
     replayBtn.hidden = true;
-    dustRunning = true;
+    if (!reduce && !dustRunning) {
+      dustRunning = true;
+      requestAnimationFrame(loopDust);
+    }
   });
 
   /* ================= Scratch-to-Reveal Date ================= */
