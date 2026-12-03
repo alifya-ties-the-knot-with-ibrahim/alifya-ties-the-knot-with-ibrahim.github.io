@@ -526,7 +526,7 @@
       transform: translateY(var(--hy, 0px));
     }
     .hero-inner { margin-top: clamp(-70px, -6vw, -30px); }
-    .hero .mono-img { width: clamp(92px, 21vw, 130px); margin-bottom: 10px; }
+    .hero .mono-img { width: clamp(82px, 19vw, 110px); margin-bottom: 10px; }
 
     .bismillah-ar {
       font-family: "Amiri", serif;
@@ -937,7 +937,7 @@
       box-shadow: 0 18px 46px rgba(90, 70, 90, 0.10);
       text-align: left;
     }
-    .rsvp-card .mono-img { width: 64px; margin-bottom: 6px; }
+    .rsvp-card .mono-img { width: 52px; margin-bottom: 6px; }
     .rsvp-card h3 {
       text-align: center;
       font-family: var(--caps);
@@ -955,17 +955,22 @@
       text-transform: uppercase;
       color: var(--muted);
     }
-    input[type=text] {
+    input[type=text], input[type=date], input[type=time] {
       font: inherit;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--ink);
       border: 1px solid #E3D8DA;
       border-radius: 8px;
       padding: 10px 12px;
       background: rgba(251, 248, 244, 0.9);
       width: 100%;
+      min-height: 44px;
     }
-    input[type=text]:focus-visible { outline: 2px solid var(--gold-soft); border-color: var(--gold); }
+    input[type=text]:focus-visible, input[type=date]:focus-visible, input[type=time]:focus-visible {
+      outline: 2px solid var(--gold-soft);
+      border-color: var(--gold);
+    }
+    .dt-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; }
 
     .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .seg input { position: absolute; opacity: 0; pointer-events: none; }
@@ -1049,7 +1054,7 @@
 
     /* Footer */
     footer { position: relative; padding-block: 70px 110px; text-align: center; }
-    footer .mono-img { width: 78px; margin-bottom: 10px; }
+    footer .mono-img { width: 64px; margin-bottom: 10px; }
     footer .script { font-family: var(--script); font-size: clamp(2.6rem, 10vw, 3.4rem); color: var(--ink); margin: 0; }
     footer .prayer { max-width: 30rem; margin: 8px auto 14px; font-style: italic; color: var(--ink-soft); font-size: 1.05rem; }
     footer .tag { font-family: var(--caps); font-weight: 600; font-size: 0.98rem; letter-spacing: 0.14em; color: var(--gold-deep); margin: 0; line-height: 1.8; }
@@ -1568,6 +1573,22 @@
                 <label><input type="checkbox" value="Reception (7:00 PM)" checked />Reception <span>7:00 PM · Evan e Hatimi</span></label>
               </div>
             </div>
+
+            <div class="field">
+              <span class="lbl">Arrival Date &amp; Time</span>
+              <div class="dt-grid">
+                <input type="date" id="r-arr-date" value="2027-01-10" aria-label="Arrival Date" />
+                <input type="time" id="r-arr-time" aria-label="Arrival Time" />
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="lbl">Departure Date &amp; Time</span>
+              <div class="dt-grid">
+                <input type="date" id="r-dep-date" value="2027-01-10" aria-label="Departure Date" />
+                <input type="time" id="r-dep-time" aria-label="Departure Time" />
+              </div>
+            </div>
           </div>
 
           <button type="submit" class="send" id="btn-submit-rsvp">Confirm RSVP</button>
@@ -1864,6 +1885,15 @@
     const evs = yes
       ? [...document.querySelectorAll("#r-events input:checked")].map((i) => i.value)
       : [];
+    const arrDate = yes ? $("#r-arr-date").value : "";
+    const arrTime = yes ? $("#r-arr-time").value : "";
+    const depDate = yes ? $("#r-dep-date").value : "";
+    const depTime = yes ? $("#r-dep-time").value : "";
+    const arrivalStr = [arrDate, arrTime].filter(Boolean).join(" ") || "-";
+    const departureStr = [depDate, depTime].filter(Boolean).join(" ") || "-";
+    const parts = [evs.length ? `Umbergaon: ${evs.join(", ")}` : "Umbergaon"];
+    if (yes && (arrDate || arrTime)) parts.push(`Arrival: ${arrivalStr}`);
+    if (yes && (depDate || depTime)) parts.push(`Departure: ${departureStr}`);
 
     const guestData = {
       name,
@@ -1872,7 +1902,13 @@
       gents: yes ? gents : 0,
       ladies: yes ? ladies : 0,
       total: yes ? gents + ladies : 0,
-      message: evs.length ? `Umbergaon: ${evs.join(", ")}` : "Umbergaon",
+      arrivalDate: arrDate,
+      arrivalTime: arrTime,
+      departureDate: depDate,
+      departureTime: depTime,
+      arrival: arrivalStr,
+      departure: departureStr,
+      message: parts.join(" | "),
       submittedAt: new Date().toISOString()
     };
 
@@ -1893,7 +1929,7 @@
 
     const card = $("#rsvp-card");
     card.innerHTML = `<div class="rsvp-done">
-      <img class="mono-img" src="monogram.png" style="width:64px;margin-bottom:10px" alt="I &amp; A Monogram" />
+      <img class="mono-img" src="monogram.png" style="width:52px;margin-bottom:10px" alt="I &amp; A Monogram" />
       <p class="script">${yes ? "Shukran Jazilan!" : "You'll be missed"}</p>
       <p class="sub">${yes ? "Thank you, " + esc(name) + ". Your response has been warmly received. We look forward to celebrating together!" : "Thank you for letting us know, " + esc(name) + ". Your duas mean the world to us."}</p>
     </div>`;
