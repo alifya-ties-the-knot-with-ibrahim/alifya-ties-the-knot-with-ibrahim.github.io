@@ -971,6 +971,14 @@
       border-color: var(--gold);
     }
     .dt-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; }
+    .dt-cell { min-width: 0; display: grid; gap: 4px; }
+    .dt-sub {
+      font-family: var(--caps);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
 
     .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .seg input { position: absolute; opacity: 0; pointer-events: none; }
@@ -1577,16 +1585,28 @@
             <div class="field">
               <span class="lbl">Arrival Date &amp; Time</span>
               <div class="dt-grid">
-                <input type="date" id="r-arr-date" value="2027-01-10" aria-label="Arrival Date" />
-                <input type="time" id="r-arr-time" aria-label="Arrival Time" />
+                <div class="dt-cell">
+                  <label class="dt-sub" for="r-arr-date">Date</label>
+                  <input type="date" id="r-arr-date" value="2027-01-10" aria-label="Arrival Date" />
+                </div>
+                <div class="dt-cell">
+                  <label class="dt-sub" for="r-arr-time">Time</label>
+                  <input type="time" id="r-arr-time" value="09:30" aria-label="Arrival Time" />
+                </div>
               </div>
             </div>
 
             <div class="field">
               <span class="lbl">Departure Date &amp; Time</span>
               <div class="dt-grid">
-                <input type="date" id="r-dep-date" value="2027-01-10" aria-label="Departure Date" />
-                <input type="time" id="r-dep-time" aria-label="Departure Time" />
+                <div class="dt-cell">
+                  <label class="dt-sub" for="r-dep-date">Date</label>
+                  <input type="date" id="r-dep-date" value="2027-01-10" aria-label="Departure Date" />
+                </div>
+                <div class="dt-cell">
+                  <label class="dt-sub" for="r-dep-time">Time</label>
+                  <input type="time" id="r-dep-time" value="21:30" aria-label="Departure Time" />
+                </div>
               </div>
             </div>
           </div>
@@ -1878,6 +1898,15 @@
     }
     $("#r-err").textContent = "";
     const yes = $("#r-yes").checked;
+    const arrDate = yes ? $("#r-arr-date").value : "";
+    const arrTime = yes ? $("#r-arr-time").value : "";
+    const depDate = yes ? $("#r-dep-date").value : "";
+    const depTime = yes ? $("#r-dep-time").value : "";
+    if (yes && (!arrDate || !arrTime || !depDate || !depTime)) {
+      $("#r-err").textContent = "Please select your arrival and departure date & time.";
+      return;
+    }
+
     const btn = $("#btn-submit-rsvp");
     btn.textContent = "Recording RSVP...";
     btn.disabled = true;
@@ -1903,10 +1932,6 @@
     const evs = yes
       ? [...document.querySelectorAll("#r-events input:checked")].map((i) => i.value)
       : [];
-    const arrDate = yes ? $("#r-arr-date").value : "";
-    const arrTime = yes ? $("#r-arr-time").value : "";
-    const depDate = yes ? $("#r-dep-date").value : "";
-    const depTime = yes ? $("#r-dep-time").value : "";
     const arrivalStr = yes ? formatDT(arrDate, arrTime) : "-";
     const departureStr = yes ? formatDT(depDate, depTime) : "-";
 
