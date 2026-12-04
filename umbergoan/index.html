@@ -560,22 +560,38 @@
       color: var(--ink-soft);
     }
     .couple {
+      display: grid;
+      justify-items: center;
+      margin: 6px auto 0;
+      text-align: center;
+      font-weight: 400;
+    }
+    .couple-name {
+      display: block;
       font-family: var(--script);
       font-weight: 400;
-      font-size: clamp(3.3rem, 14vw, 5.6rem);
-      line-height: 1.24;
-      margin: 4px 0 0;
-      padding: 0.08em 0.36em;
+      font-size: clamp(3.4rem, 13.5vw, 5.2rem);
+      line-height: 1.15;
+      padding: 0.05em 0.3em;
       color: var(--ink);
-      text-wrap: balance;
     }
-    .couple .weds {
+    .couple-parentage {
+      display: block;
       font-family: var(--serif);
       font-style: italic;
-      font-size: 0.3em;
+      font-size: clamp(0.96rem, 3.2vw, 1.08rem);
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .couple .weds {
+      display: block;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 4vw, 1.55rem);
       color: var(--gold);
-      vertical-align: middle;
-      margin: 0 0.35em;
+      margin: 10px 0 4px;
+      line-height: 1;
     }
 
     /* Scratch-to-Reveal Rectangle */
@@ -703,28 +719,32 @@
     }
     .blessing {
       max-width: 34rem;
-      margin: 38px auto 0;
+      margin: 4px auto 26px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(216, 191, 138, 0.35);
       font-style: italic;
-      font-size: 1.12rem;
+      font-size: clamp(0.95rem, 3.2vw, 1.08rem);
       color: var(--ink-soft);
       line-height: 1.65;
+      text-wrap: balance;
     }
+    .blessing-lines { margin: 0; }
     .blessing .maula {
       display: block;
-      margin: 12px 0 10px;
+      margin: 10px 0 4px;
       font-style: normal;
       font-family: var(--caps);
       font-weight: 600;
-      font-size: clamp(1.25rem, 4.4vw, 1.6rem);
+      font-size: clamp(1.18rem, 4.2vw, 1.52rem);
       letter-spacing: 0.08em;
-      line-height: 1.4;
+      line-height: 1.38;
       color: var(--gold-deep);
     }
+    .blessing .ornament { margin: 6px 0; }
     .blessing .nikah-note {
       display: block;
-      margin-top: 10px;
-      font-size: clamp(0.72rem, 3.1vw, 0.98rem);
-      white-space: nowrap;
+      margin-top: 4px;
+      font-size: clamp(0.84rem, 3.3vw, 1rem);
       color: var(--ink);
     }
 
@@ -1213,7 +1233,7 @@
       .wrap { padding-inline: 16px; }
       .hero-art img { min-height: 240px; }
       .hero-inner { margin-top: -36px; }
-      .couple { font-size: clamp(2.6rem, 11.5vw, 3.6rem); padding: 0.08em 0.16em; }
+      .couple-name { font-size: clamp(2.9rem, 12.5vw, 3.8rem); padding: 0.04em 0.18em; }
       .env { width: min(88vw, 360px); }
       .env .letter { padding-top: 5.5%; gap: 2px; }
       .env-top .names { font-size: clamp(2.5rem, 11vw, 3.4rem); padding: 0.08em 0.28em; }
@@ -1365,10 +1385,23 @@
       <div class="bismillah-ar" id="arabic-blessing">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
       <p class="bismillah-en" id="header-subtitle">In the Name of Allah, the Most Beneficient, the Most Merciful</p>
 
+      <div class="blessing">
+        <p class="blessing-lines">By the grace of ALLAH Almighty, Vasila-e-Panjatan Paak (A.S.), Janaab e Abbas (A.S.), Aimmat Tahereen (A.S.), Du’aat Mutlaqeen (R.A.), Blessings of Al-Hayyul-Muqaddas Syedna Mohammed Burhanuddin Saheb (R.A), and the Dua Mubarak of His Holiness,</p>
+        <span class="maula">Dr. Syedna Aali Qadar Mufaddal Saifuddin Saheb (TUS)</span>
+        <div class="ornament" aria-hidden="true"><span>✦</span></div>
+        <span class="nikah-note">Nikah solemnized on the dast mubarak of Aqa Maula (TUS)</span>
+      </div>
+
       <p class="host-line">MRS. AJAB IBRAHIM AURANGABADWALA (HAMED)</p>
       <p class="invite-sub">Cordially invites you on the auspicious occasion of the wedding celebrations of her beloved granddaughter</p>
 
-      <h1 class="couple sheen-text">Alifya<span class="weds">with</span>Ibrahim</h1>
+      <h1 class="couple">
+        <span class="couple-name sheen-text">Alifya</span>
+        <span class="couple-parentage">(D/o Farida ben &amp; M Yusuf bhai Aurangabadwala)</span>
+        <span class="weds">with</span>
+        <span class="couple-name sheen-text">Ibrahim</span>
+        <span class="couple-parentage">(S/o Tasneem ben &amp; Taher bhai Vohra)</span>
+      </h1>
 
       <div class="scratch-box">
         <div class="scratch-under">
@@ -1387,40 +1420,6 @@
       </div>
 
       <button type="button" class="cal-link" onclick="downloadCalendar()">Add to Calendar</button>
-    </div>
-  </section>
-
-  <!-- Families -->
-  <section id="families">
-    <img class="wash" src="wash-lavender.webp" alt="" style="left:-15%;top:10%" />
-    <img class="wash" src="wash-blush.webp" alt="" style="right:-14%;bottom:0%;animation-delay:-7s" />
-    <div class="floral" style="rotate:-8deg;right:-4%;bottom:-15px;--origin:90% 95%;--dur:9s" aria-hidden="true">
-      <img src="floral2.webp" alt="" />
-    </div>
-    <div class="wrap">
-      <p class="eyebrow">With Blessings Of</p>
-      <h2>Our Families</h2>
-      <div class="ornament" aria-hidden="true"><span>✦</span></div>
-
-      <div class="fam-grid">
-        <div class="fam">
-          <h3>Alifya</h3>
-          <p class="rel">Daughter of</p>
-          <p>Farida ben &amp; M Yusuf bhai Aurangabadwala</p>
-        </div>
-        <div class="fam-mid" aria-hidden="true"></div>
-        <div class="fam">
-          <h3>Ibrahim</h3>
-          <p class="rel">Son of</p>
-          <p>Tasneem ben &amp; Taher bhai Vohra</p>
-        </div>
-      </div>
-
-      <p class="blessing">
-        By the grace of ALLAH Almighty, Vasila-e-Panjatan Paak (A.S.), Janaab e Abbas (A.S.), Aimmat Tahereen (A.S.), Du’aat Mutlaqeen (R.A.), Blessings of Al-Hayyul-Muqaddas Syedna Mohammed Burhanuddin Saheb (R.A), and the Dua Mubarak of His Holiness,
-        <span class="maula">Dr. Syedna Aali Qadar Mufaddal Saifuddin Saheb (TUS)</span>
-        <span class="nikah-note">✦&nbsp;Nikah solemnized on the dast mubarak of Aqa Maula (TUS)&nbsp;✦</span>
-      </p>
     </div>
   </section>
 
@@ -1574,7 +1573,7 @@
     </div>
     <div class="wrap">
       <p class="eyebrow">Kindly Respond</p>
-      <h2>Will You Join Us?</h2>
+      <h2>Looking Forward to Your Presence</h2>
       <div class="ornament" aria-hidden="true"><span>✦</span></div>
 
       <div class="rsvp-card" id="rsvp-card">
@@ -1687,7 +1686,6 @@
 <div class="index-wrap" id="index-wrap" hidden>
   <nav class="index-menu" id="sec-nav" aria-label="Invitation sections" hidden>
     <a href="#top" class="active" aria-current="location">Invite</a>
-    <a href="#families">Families</a>
     <a href="#events">Events</a>
     <a href="#venue">Venue</a>
     <a href="#rsvp">RSVP</a>
