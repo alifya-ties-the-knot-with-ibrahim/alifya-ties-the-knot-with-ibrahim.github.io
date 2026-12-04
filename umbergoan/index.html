@@ -86,7 +86,7 @@
       background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
     }
     .ornament span { font-size: 0.85rem; }
-    section { position: relative; padding-block: 84px; text-align: center; }
+    section { position: relative; padding-block: 84px; text-align: center; scroll-margin-top: 16px; }
 
     /* Watercolor washes & florals */
     .wash {
@@ -711,18 +711,20 @@
     }
     .blessing .maula {
       display: block;
-      margin-top: 8px;
+      margin: 12px 0 10px;
       font-style: normal;
       font-family: var(--caps);
       font-weight: 600;
-      font-size: 0.92rem;
-      letter-spacing: 0.14em;
+      font-size: clamp(1.25rem, 4.4vw, 1.6rem);
+      letter-spacing: 0.08em;
+      line-height: 1.4;
       color: var(--gold-deep);
     }
     .blessing .nikah-note {
       display: block;
       margin-top: 10px;
-      font-size: 1rem;
+      font-size: clamp(0.72rem, 3.1vw, 0.98rem);
+      white-space: nowrap;
       color: var(--ink);
     }
 
@@ -1103,13 +1105,24 @@
     .music:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .music svg { width: 20px; height: 20px; }
 
-    .replay-env {
+    .index-wrap {
       position: fixed;
       left: 16px;
       bottom: calc(16px + env(safe-area-inset-bottom, 0px));
       z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .index-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       border: 1px solid var(--gold-soft);
       background: rgba(251, 248, 244, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: var(--ink);
       border-radius: 999px;
       padding: 10px 16px;
@@ -1120,7 +1133,55 @@
       text-transform: uppercase;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(61, 57, 87, 0.12);
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
+    .index-btn svg { width: 14px; height: 14px; color: var(--gold-deep); }
+    .index-btn[aria-expanded="true"] { border-color: var(--gold); background: #FFFDF9; }
+    .index-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .index-menu {
+      min-width: 186px;
+      padding: 8px;
+      border-radius: 18px;
+      border: 1px solid rgba(216, 191, 138, 0.78);
+      background: rgba(251, 248, 244, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 14px 34px rgba(61, 57, 87, 0.16);
+      display: grid;
+      gap: 3px;
+      transform-origin: bottom left;
+      animation: menuPop 0.22s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes menuPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to { opacity: 1; transform: none; }
+    }
+    .index-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      font-family: var(--caps);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .index-menu a::after { content: "✦"; font-size: 0.65rem; color: var(--gold); opacity: 0; transition: opacity 0.2s ease; }
+    .index-menu a:hover { color: var(--ink); background: rgba(216, 191, 138, 0.12); }
+    .index-menu a.active {
+      color: var(--gold-deep);
+      background: linear-gradient(135deg, rgba(216, 191, 138, 0.26), rgba(176, 138, 69, 0.1));
+      border-color: rgba(176, 138, 69, 0.36);
+    }
+    .index-menu a.active::after { opacity: 1; }
+    .index-menu a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
     #confetti, #petals { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     #confetti { z-index: 60; }
@@ -1334,7 +1395,7 @@
       <p class="blessing">
         By the grace of ALLAH Almighty, Vasila-e-Panjatan Paak (A.S.), Janaab e Abbas (A.S.), Aimmat Tahereen (A.S.), Du’aat Mutlaqeen (R.A.), Blessings of Al-Hayyul-Muqaddas Syedna Mohammed Burhanuddin Saheb (R.A), and the Dua Mubarak of His Holiness,
         <span class="maula">Dr. Syedna Aali Qadar Mufaddal Saifuddin Saheb (TUS)</span>
-        <span class="nikah-note">✦ Nikah solemnized on the dast mubarak of Aqa Maula (TUS) ✦</span>
+        <span class="nikah-note">✦&nbsp;Nikah solemnized on the dast mubarak of Aqa Maula (TUS)&nbsp;✦</span>
       </p>
     </div>
   </section>
@@ -1599,7 +1660,23 @@
 </main>
 
 <audio id="bg-audio" src="bg-music.mp3" loop preload="auto"></audio>
-<button type="button" class="replay-env" id="replay-env" hidden>Envelope</button>
+<div class="index-wrap" id="index-wrap" hidden>
+  <nav class="index-menu" id="sec-nav" aria-label="Invitation sections" hidden>
+    <a href="#top" class="active" aria-current="location">Invite</a>
+    <a href="#families">Families</a>
+    <a href="#events">Events</a>
+    <a href="#venue">Venue</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+  <button type="button" class="index-btn" id="index-btn" aria-expanded="false" aria-controls="sec-nav">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="7" x2="20" y2="7" />
+      <line x1="4" y1="12" x2="16" y2="12" />
+      <line x1="4" y1="17" x2="20" y2="17" />
+    </svg>
+    Menu
+  </button>
+</div>
 <button type="button" class="music" id="music" aria-pressed="false" aria-label="Play music">
   <svg id="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg>
 </button>
@@ -1660,10 +1737,12 @@
     requestAnimationFrame(loopDust);
   }
 
-  /* ================= Envelope Open / Replay ================= */
+  /* ================= Envelope Open ================= */
   const envBtn = $("#env");
   const screen = $("#envelope-screen");
-  const replayBtn = $("#replay-env");
+  const indexWrap = $("#index-wrap");
+  const indexBtn = $("#index-btn");
+  const secNav = $("#sec-nav");
   let opened = false;
   let userMuted = false;
 
@@ -1676,23 +1755,12 @@
       screen.classList.add("fade-out");
       document.body.classList.remove("locked");
       dustRunning = false;
-      replayBtn.hidden = false;
+      indexWrap.hidden = false;
       window.scrollTo({ top: 0, behavior: "instant" });
     }, 1750);
   }
 
   envBtn.addEventListener("click", openEnvelope);
-  replayBtn.addEventListener("click", () => {
-    opened = false;
-    envBtn.classList.remove("open");
-    screen.classList.remove("fade-out");
-    document.body.classList.add("locked");
-    replayBtn.hidden = true;
-    if (!reduce && !dustRunning) {
-      dustRunning = true;
-      requestAnimationFrame(loopDust);
-    }
-  });
 
   /* ================= Scratch-to-Reveal Date ================= */
   (function () {
@@ -2055,6 +2123,87 @@
     }, { passive: true });
     par();
   }
+
+  /* ================= Section Index Menu ================= */
+  (function () {
+    const links = Array.from(secNav.querySelectorAll("a"));
+    const items = links
+      .map((a) => ({ a, el: document.querySelector(a.getAttribute("href")) }))
+      .filter((x) => x.el);
+
+    function toggleMenu(open) {
+      const next = typeof open === "boolean" ? open : secNav.hidden;
+      secNav.hidden = !next;
+      indexBtn.setAttribute("aria-expanded", next ? "true" : "false");
+    }
+
+    function setActive(id) {
+      links.forEach((a) => {
+        const match = a.getAttribute("href") === `#${id}`;
+        a.classList.toggle("active", match);
+        if (match) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    }
+
+    indexBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleMenu();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!secNav.hidden && !indexWrap.contains(e.target)) toggleMenu(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !secNav.hidden) {
+        toggleMenu(false);
+        indexBtn.focus();
+      }
+    });
+
+    links.forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const href = a.getAttribute("href");
+        const target = document.querySelector(href);
+        if (!target) return;
+        setActive(target.id);
+        toggleMenu(false);
+        if (href === "#top") {
+          window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+        } else {
+          target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        }
+      });
+    });
+
+    let spyTick = false;
+    function updateSpy() {
+      spyTick = false;
+      if (window.scrollY < 140) {
+        setActive("top");
+        return;
+      }
+      const doc = document.documentElement;
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 48) {
+        setActive(items[items.length - 1].el.id);
+        return;
+      }
+      const probe = window.innerHeight * 0.34;
+      let current = items[0].el.id;
+      for (const { el } of items) {
+        if (el.getBoundingClientRect().top <= probe) current = el.id;
+      }
+      setActive(current);
+    }
+    window.addEventListener("scroll", () => {
+      if (!spyTick) {
+        spyTick = true;
+        requestAnimationFrame(updateSpy);
+      }
+    }, { passive: true });
+    updateSpy();
+  })();
 
   /* ================= Falling Watercolor Petals ================= */
   (function () {
